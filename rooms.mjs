@@ -47,7 +47,7 @@ function act(room,p,a){
     const road=roads.get(s[11]),i=12+Math.round((s[12]-12)/200)*200;
     const point=road?.[i];
     if(point&&Math.hypot(s[1]-point[0],s[2]-point[1],s[3]-point[2])<17)
-      p.buff=[Math.floor(Math.random()*5),t+25];
+      p.buff=[Math.floor(Math.random()*5),t+2.8+25];
   }
 }
 import {resolveRoom} from './contacts.mjs';
