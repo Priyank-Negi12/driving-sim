@@ -39,8 +39,8 @@ export function attachRooms(server) {
           const clock=performance.now()/1000;
           if(!player.state||now-player.at>350||now-(player.lastBump??0)<45||
             typeof key!=='string'||!/^\d{1,2}:-?1:-?\d{1,12}$/.test(key)||
-            !Number.isFinite(time)||Math.abs(time-clock)>.65||(v.length!==5&&v.length!==6)||
-            !v.every(Number.isFinite)||v.some((x,i)=>Math.abs(x)>(i<2?75:i===5?13:5)))return;
+            !Number.isFinite(time)||Math.abs(time-clock)>.65||(v.length!==5&&v.length!==6&&v.length!==7)||
+            !v.every(Number.isFinite)||v.some((x,i)=>Math.abs(x)>(i<2?75:i===5?13:i===6?1:5)))return;
           player.lastBump=now;
           const event=JSON.stringify({recoil:a.recoil});
           room.recent=(room.recent??[]).filter(e=>clock-e.time<48).slice(-31);
@@ -51,8 +51,8 @@ export function attachRooms(server) {
         if(now-tick<30)return;
         tick=now;
         // style, position, quaternion, speed, lean, steering, stage and road sample
-        if(!Array.isArray(a)||![13,16].includes(a.length)||!a.slice(13).every(x=>Number.isFinite(x)&&Math.abs(x)<160)||!a.slice(0,11).every(Number.isFinite))return;
-        if(!Number.isInteger(a[0])||a[0]<0||a[0]>5||
+        if(!Array.isArray(a)||![13,16,17].includes(a.length)|| (a.length===17&&(a[16]<0||a[16]>1))||!a.slice(13).every(x=>Number.isFinite(x)&&Math.abs(x)<160)||!a.slice(0,11).every(Number.isFinite))return;
+        if(!Number.isInteger(a[0])||a[0]<0||a[0]>7||
           a.slice(1,4).some(x=>Math.abs(x)>100000)||
           Math.abs(Math.hypot(...a.slice(4,8))-1)>.02||
           Math.abs(a[8])>150||Math.abs(a[9])>1||Math.abs(a[10])>1||

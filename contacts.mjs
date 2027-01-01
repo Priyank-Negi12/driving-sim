@@ -1,7 +1,7 @@
 // Half width, half length, mass. Mirrors the 0.8-scale Rapier chassis.
 // Floor bike mass for multiplayer impacts to limit kicks from much heavier cars.
 const shapes=[[.744,2.128,2100],[.752,1.92,1730],[.756,1.952,2300],
-  [.36,.84,850],[.36,.84,850],[.36,.84,850]];
+  [.36,.84,850],[.36,.84,850],[.36,.84,850],[.992,3.32,16000],[1,4.2,11500]];
 
 function footprint(p){
   const a=p.state,[w,l,m]=p.shape??shapes[a[0]];
@@ -65,11 +65,15 @@ export function contact(a,b){
   const fast=Math.max(Math.hypot(u.vx,u.vz),Math.hypot(v.vx,v.vz));
   const energy=Math.max(0,Math.min(fast-21,closing-13));
   const response=(body,sign,arm,front)=>{
-    const lift=energy>0?Math.min(12.5,(2+energy*.4)*Math.min(1,normal/body.m/10)):0;
+    const opponent=body===u?v:u;
+    const heavy=body.m>=10000, ram=opponent.m>=10000&&!heavy;
+    if(heavy&&opponent.m<10000)return [0,0,0,0,0,0];
+    const crush=ram?Math.min(1,Math.max(0,(closing-5)/21)):0;
+    const lift=heavy?0:ram&&closing>9?Math.min(12.5,2+closing*.39):energy>0?Math.min(12.5,(2+energy*.4)*Math.min(1,normal/body.m/10)):0;
     const move=sign*Math.min(3,gap/(inv*body.m));
     const spin=sign*(normal*arm+friction*front)*body.invI;
     return [sign*(normal*nx+friction*tx)/body.m,sign*(normal*nz+friction*tz)/body.m,
-      nx*move,nz*move,Math.max(-2.6,Math.min(2.6,spin)),lift];
+      nx*move,nz*move,Math.max(-2.6,Math.min(2.6,spin)),lift,crush];
   };
   return [response(u,1,armA,frontA),response(v,-1,armB,frontB)];
 }
