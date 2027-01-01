@@ -1,3 +1,52 @@
+import {existsSync,readFileSync} from 'node:fs';
+const packed=new URL('./dist/data/network/manifest.json',import.meta.url);
+const routes=JSON.parse(readFileSync(existsSync(packed)?packed:new URL('./public/data/network/manifest.json',import.meta.url),'utf8'));
+const roads=new Map(routes.map(m=>[m.name,m.road]));
+function distance(a,b){return Math.hypot(a[1]-b[1],a[2]-b[2],a[3]-b[3])}
+function activity(room,now){
+  const active=[...room].filter(p=>p.state&&now-p.received<1600);
+  const sec=now/1000;
+  if(!room.weather||sec>=room.weather[1]+52){
+    const prior=room.weather?.[0]??-1;
+    const kind=(prior+1+Math.floor(Math.random()*(prior<0?5:4)))%5;
+    room.weather=[kind,sec+(prior<0?24:6)];
+  }
+  const players=[];
+  const allStuck=active.length>0&&active.every(p=>p.stuck);
+  for(const p of active){
+    if(p.tug){
+      const helper=active.find(q=>q.id===p.tug[0]);
+      if(!helper||helper.stuck||Math.abs(helper.state[8])>3||distance(helper.state,p.state)>135)p.tug=null;
+      else if(sec>=p.tug[1]+5){
+        p.stuck=false;p.tug=null;p.saved=sec;
+      }
+    }
+    if(p.stuck&&!p.tug&&allStuck){
+      p.stuck=false;p.saved=sec;
+    }
+    if(p.stuck||p.tug||p.buff?.[1]>sec-15||p.saved>sec-4)
+      players.push([p.id,!!p.stuck,p.tug??null,p.buff??null,p.saved??0]);
+  }
+  return {weather:room.weather,players};
+}
+function act(room,p,a){
+  const t=performance.now()/1000,s=p.state;
+  if(!s||t-p.received/1000>.6||t-(p.actionAt??-1)<.08)return;
+  p.actionAt=t;
+  if(a.action==='clear'){p.stuck=false;p.tug=null;return}
+  if(a.action==='sos'&&!p.tug&&t-(p.saved??-10)>2){p.stuck=true;return}
+  if(p.stuck||[...room].some(q=>q.tug?.[0]===p.id))return;
+  if(a.action==='tow'&&Math.abs(s[8])<2){
+    const q=[...room].find(q=>q.id===a.target&&q.stuck&&!q.tug&&t-q.received/1000<1.6);
+    if(q&&distance(q.state,s)<=120)q.tug=[p.id,t,...q.state.slice(1,4)];
+  }
+  if(a.action==='spin'&&Math.abs(s[8])<1.5&&!(p.buff?.[1]+15>t)){
+    const road=roads.get(s[11]),i=12+Math.round((s[12]-12)/200)*200;
+    const point=road?.[i];
+    if(point&&Math.hypot(s[1]-point[0],s[2]-point[1],s[3]-point[2])<17)
+      p.buff=[Math.floor(Math.random()*5),t+25];
+  }
+}
 import {resolveRoom} from './contacts.mjs';
 import {WebSocketServer,WebSocket} from 'ws';
 
@@ -34,6 +83,7 @@ export function attachRooms(server) {
           ws.send(JSON.stringify({ping:a.ping,clock:performance.now()}));
           return;
         }
+        if(typeof a?.action==='string'){act(room,player,a);return;}
         if(Array.isArray(a?.recoil)){
           const [key,time,...v]=a.recoil;
           const clock=performance.now()/1000;
@@ -81,7 +131,7 @@ export function attachRooms(server) {
     for(const room of rooms.values()){
       const drivers=[];
       for(const p of room) if(p.state && performance.now()-p.received<1600)drivers.push([p.id,p.name,p.state]);
-      const frame=JSON.stringify({drivers});
+      const frame=JSON.stringify({drivers,roam:activity(room,performance.now())});
       for(const {ws} of room)if(ws.readyState===WebSocket.OPEN && ws.bufferedAmount<32768)ws.send(frame);
     }
   },66);
