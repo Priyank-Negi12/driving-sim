@@ -6,10 +6,13 @@ function distance(a,b){return Math.hypot(a[1]-b[1],a[2]-b[2],a[3]-b[3])}
 function activity(room,now){
   const active=[...room].filter(p=>p.state&&now-p.received<1600);
   const sec=now/1000;
-  if(!room.weather||sec>=room.weather[1]+52){
-    const prior=room.weather?.[0]??-1;
-    const kind=(prior+1+Math.floor(Math.random()*(prior<0?5:4)))%5;
-    room.weather=[kind,sec+(prior<0?24:6)];
+  room.seed ??= Math.floor(Math.random()*2147483647);
+  room.activity ??= Math.random()**3;
+  if(!room.weather||sec>=room.weather[1]+20){
+    // Exponential waits have no deadline even in a busy room.
+    const wait=-Math.log1p(-Math.random())/(.00008+.018*room.activity);
+    room.weather=[Math.floor(Math.random()*5),sec+6+wait];
+    if(Math.random()<.35)room.activity=Math.random()**3;
   }
   const players=[];
   const allStuck=active.length>0&&active.every(p=>p.stuck);
@@ -27,7 +30,7 @@ function activity(room,now){
     if(p.stuck||p.tug||p.buff?.[1]>sec-15||p.saved>sec-4)
       players.push([p.id,!!p.stuck,p.tug??null,p.buff??null,p.saved??0]);
   }
-  return {weather:room.weather,players};
+  return {seed:room.seed,weather:room.weather,players};
 }
 function act(room,p,a){
   const t=performance.now()/1000,s=p.state;
