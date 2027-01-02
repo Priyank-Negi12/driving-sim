@@ -55,7 +55,7 @@ import {resolveRoom} from './contacts.mjs';
 import {WebSocketServer,WebSocket} from 'ws';
 
 export function attachRooms(server) {
-  const sockets=new WebSocketServer({noServer:true,maxPayload:512,perMessageDeflate:false});
+  const sockets=new WebSocketServer({noServer:true,maxPayload:12288,perMessageDeflate:false});
   const rooms=new Map();
   let serial=0;
   server.on('upgrade',(req,socket,head)=>{
@@ -79,6 +79,11 @@ export function attachRooms(server) {
         for(const peer of room)if(peer.ws.readyState===1)peer.ws.send(packet);
       };
       if(room.radio)ws.send(JSON.stringify({radio:room.radio}));
+      function roster(){
+        const listeners=[...room].filter(p=>p.voice);
+        const packet=JSON.stringify({voice:{members:listeners.map(p=>[p.id,p.name])}});
+        for(const p of listeners)if(p.ws.readyState===1)p.ws.send(packet);
+      }
       let tick=0;
       ws.on('pong',()=>{player.alive=true;});
       ws.on('message',(bytes,binary)=>{
@@ -92,6 +97,23 @@ export function attachRooms(server) {
           ws.send(JSON.stringify({ping:a.ping,clock:performance.now()}));
           return;
         }
+        if(a?.voice){
+          const {join,to,ice,description}=a.voice;
+          if(typeof join==='boolean'){
+            if(player.voice!==join){player.voice=join;roster()}
+            return;
+          }
+          if(!player.voice)return;
+          const peer=[...room].find(p=>p.id===to&&p!==player&&p.voice);
+          if(!peer||peer.ws.readyState!==1)return;
+          const signal={from:id};
+          if(ice&&typeof ice.candidate==='string'&&ice.candidate.length<1500)signal.ice=ice;
+          else if(description?.type===(id<to?'offer':'answer')&&typeof description.sdp==='string'
+            &&description.sdp.includes('m=audio')&&!/m=(video|application)/.test(description.sdp))signal.description=description;
+          else return;
+          peer.ws.send(JSON.stringify({voice:{signal}}));return;
+        }
+        if(bytes.length>512)return;
         if(a?.radio){
           if(now-(player.lastRadio??0)<100)return;
           player.lastRadio=now;
@@ -142,6 +164,7 @@ export function attachRooms(server) {
       });
       ws.on('close',()=>{
         room.delete(player);
+        if(player.voice)roster();
         if(room.radio?.id===id){room.radio=null;broadcastDJ()}
         if(!room.size)rooms.delete(code);
       });
