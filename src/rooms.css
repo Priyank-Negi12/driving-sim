@@ -1,0 +1,44 @@
+﻿#convoy,.driver-label{position:fixed;z-index:5;color:white;font:500 13px/1.35 system-ui,sans-serif}
+#convoy{right:10px;top:80px;text-align:right}
+#convoy button,#convoy input{font:inherit;padding:8px 12px;border:1px solid #ffffff40;border-radius:7px;background:#11252ee8;color:white}
+#convoy button{cursor:pointer}
+#convoy button:hover,#convoy button:focus-visible{background:#2e5862}
+#convoy section{margin-top:6px;background:#102229f5;border:1px solid #ffffff32;text-align:left;padding:15px;border-radius:12px;width:242px;max-height:55vh;overflow:auto;box-shadow:0 10px 25px #0003}
+#convoy header{font-size:17px;margin-bottom:10px}
+#convoy small{float:right;font-size:12px;color:#b9d8da}
+#convoy input{display:block;box-sizing:border-box;margin:4px 0 10px;width:100%;background:#0003}
+#convoy div{display:flex;gap:6px;margin-top:10px}
+#convoy #drivers{flex-direction:column}
+#convoy #create,#convoy #invite{background:#f4c16a;color:#132427;font-weight:bold;flex:1}
+#convoy output{display:block;color:#bee0df;font-size:12px;margin-top:8px;overflow-wrap:anywhere}
+#convoy strong{letter-spacing:1px;color:#ffce83}
+.driver-label{pointer-events:none;left:0;top:0;background:#132a33e0;border-bottom:2px solid #52d0bd;border-radius:6px;padding:4px 9px}
+@media(max-width:720px){#convoy{top:99px}#speed{font-size:17px}#help{font-size:10px;max-width:95%}}
+
+#atlas{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#10242b;color:white;font:14px system-ui}
+#atlas canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+#atlas header,#atlas aside,#atlas footer{position:absolute;display:flex;gap:6px;align-items:center;left:14px;top:14px;flex-wrap:wrap}
+#atlas button,#atlas b,#atlas footer{background:#122f39ef;color:#e1edef;border:1px solid #42636a;border-radius:9px;padding:9px 12px;font:600 13px system-ui}
+#atlas button{cursor:pointer}
+#atlas button:hover,#atlas button:focus-visible{background:#275361}
+#atlas header button:last-child{background:#ffc672;color:#10242b}
+#atlas aside{top:66px;align-items:start;flex-direction:column;max-height:65vh}
+#atlas aside button{color:#63eee1}
+#atlas aside button:first-child{color:#ffc672}
+#atlas footer{top:auto;bottom:14px;font-size:12px}
+@media(max-width:520px){#atlas b{display:none}#atlas button{padding:8px}#atlas header{left:6px}#atlas aside{top:auto;bottom:60px;flex-direction:row}#atlas footer{font-size:10px}}
+
+#atlas select{background:#183842;color:#e1edef;border:1px solid #42636a;border-radius:9px;padding:8px;font:600 13px system-ui;max-width:180px}
+@media(max-width:740px){#atlas header{max-width:96%}#atlas select{max-width:115px}#atlas aside{top:auto;bottom:60px;flex-direction:row}}
+
+#convoy fieldset{border:1px solid #ffffff36;border-radius:10px;margin:12px 0;padding:9px}
+#convoy legend{color:#92efdc}
+#convoy #voicePeers{flex-direction:column}
+#convoy #mic[aria-pressed=true],#talkBadge.live{background:#0c614f;color:white}
+#talkBadge{position:fixed;right:16px;bottom:76px;z-index:6;padding:10px 12px;color:#fff;background:#102632ef;border:1px solid #ffffff40;border-radius:14px;font:600 13px system-ui;cursor:pointer;touch-action:manipulation}
+.touch #talkBadge{right:var(--right);bottom:calc(var(--bottom) + var(--btn)*1.32 + 60px)}
+#convoy #ptt{margin-top:6px}
+
+#convoy #drivers>div{margin:0}
+#convoy #drivers>div button:first-child{flex:1}
+body.passenger #touchPad .turn,body.passenger #touchPad .pedals,body.passenger #touchPad [data-drive],body.passenger #recover,body.passenger #touchPad select{display:none}

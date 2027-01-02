@@ -1,0 +1,29 @@
+
+#dhabaRoll{position:fixed;top:17%;left:50%;transform:translateX(-50%);z-index:5;width:min(355px,88vw);text-align:center;pointer-events:none;background:linear-gradient(160deg,#18383e,#071521 80%);border:2px solid var(--accent);border-radius:18px;color:white;font:700 14px system-ui;padding:14px 0;box-shadow:0 8px 36px #0006}
+#dhabaRoll header{font-size:11px;letter-spacing:2px;color:#ffd889}
+#dhabaRoll div{position:relative;margin:12px 0 8px;overflow:hidden;background:#050f18;mask-image:linear-gradient(90deg,transparent,black 30% 70%,transparent)}
+#dhabaRoll main{display:flex;width:38%;margin:auto}
+#dhabaRoll b{flex:0 0 100%;font-size:35px;padding:10px 0}
+#dhabaRoll span{display:block;font-size:11px}
+#dhabaRoll div:after{content:'';position:absolute;inset:0 31%;border:2px solid var(--accent);border-radius:12px;background:#ffffff0c}
+#dhabaRoll strong{display:block;color:var(--accent);font-size:21px}
+#dhabaRoll small{color:#e6f4ff}
+#dhabaRoll button{pointer-events:auto;position:absolute;right:0;top:0;padding:12px 8px;font:600 10px system-ui;border:none;background:none;color:#bdd5d7;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ #dhabaRoll.won{animation:land .48s ease-out}
+ #dhabaRoll.won div:after{animation:glint .65s ease-out}
+ @keyframes land{30%{transform:translateX(-50%) scale(1.07);box-shadow:0 0 42px var(--accent)}}
+ @keyframes glint{from{background:var(--accent)}}
+}
+@media(max-height:540px){#dhabaRoll{top:12%;zoom:.76}}
+
+#dhabaRoll b{min-width:0}
+#dhabaRoll.legend{background:linear-gradient(130deg,#632610,#24162e 55%,#442b11);box-shadow:0 0 28px #ffb03288}
+#dhabaRoll.legend strong{text-shadow:0 0 14px #ff872f99}
+#dhabaRoll.legend:before,#dhabaRoll.legend:after{content:'\2726';position:absolute;top:42%;color:#ffc447;font-size:34px;text-shadow:0 0 12px orange}
+#dhabaRoll.legend:before{left:-14px}
+#dhabaRoll.legend:after{right:-14px}
+@media(prefers-reduced-motion:no-preference){
+ #dhabaRoll.legend:before,#dhabaRoll.legend:after{animation:spark .8s ease-out both}
+ @keyframes spark{from{transform:rotate(-160deg) scale(0)}60%{transform:scale(1.6)}to{transform:scale(1)}}
+}

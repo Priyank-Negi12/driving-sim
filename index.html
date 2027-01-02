@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>India Drive</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+      canvas { display: block; }
+      #fps { position: fixed; top: 8px; left: 8px; color: #fff;
+             font: 14px system-ui, sans-serif; text-shadow: 0 1px 2px #000; }
+      #speed, #help { position: fixed; left: 8px; color: #fff;
+             font-family: system-ui, sans-serif; text-shadow: 0 1px 2px #000; }
+      #speed { bottom: 32px; font-size: 32px; }
+      #help { bottom: 8px; font-size: 13px; }
+  #place, #credits { position: fixed; color: #fff;
+             font-family: system-ui, sans-serif; text-shadow: 0 1px 2px #000; }
+      #place { top: 8px; width: 100%; text-align: center; font-size: 22px; pointer-events: none; }
+      #credits { right: 8px; top: 8px; max-width: 30%; text-align: right; font-size: 12px; }
+      #credits a { color: inherit; }
+  #chunks { position: fixed; top: 28px; left: 8px; color: #fff;
+             font: 14px system-ui, sans-serif; text-shadow: 0 1px 2px #000; }
+     
+      body{background:#102631;font:14px system-ui;color:#fff}
+      #home{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:linear-gradient(115deg,#152d39 18%,#42616a 55%,#f9b077);color:#fff7e5}
+      #home svg{position:absolute;right:0;bottom:0;height:100%;width:100%;pointer-events:none}
+      #home main{position:relative;box-sizing:border-box;min-height:100%;display:flex;justify-content:center;flex-direction:column;align-items:start;padding:5vh 8vw;background:linear-gradient(90deg,#081f2af5,#081f2a99 37%,transparent 77%)}
+      #home h1{font:italic 1000 clamp(64px,min(12vw,17vh),165px)/.83 Arial,sans-serif;letter-spacing:-.075em;margin:26px 0 32px}
+      #home em{color:#ffb654}
+      #home small,#carName{font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase}
+      #home button,#home label,#home summary{display:flex;align-items:center;justify-content:space-between;width:min(320px,80vw);box-sizing:border-box;font:600 16px system-ui;padding:14px 18px;border:1px solid #ffffff38;border-radius:10px;background:#102733dc;color:white;cursor:pointer;margin:5px 0}
+      #home #play{background:#ffba55;color:#112733;font-weight:800}
+      #home button:disabled{opacity:.65;cursor:wait}
+      #home label{font-size:13px;margin:0;border:none;border-radius:0}
+      #home input{accent-color:#ffb654;max-width:35%}
+      #home button:hover,#home summary:hover,#convoy button:hover{filter:brightness(1.2)}
+      #home details[open] summary{margin-bottom:0;color:#ffc66e}
+      #home p{font-size:13px;line-height:1.7;color:#dae8e7}
+      #speed,#place,#fps,#stage,#convoy button{background:#0d232ded;color:white;border:1px solid #ffffff30;border-radius:10px;font:600 13px system-ui;text-shadow:none}
+      #speed{left:18px;bottom:28px;padding:10px 18px;min-width:145px}
+      #velocity{font:bold italic 42px Arial;margin-right:8px;font-variant-numeric:tabular-nums}
+      #carName{display:block;color:#ffc164;letter-spacing:1px}
+      #fps{top:16px;left:18px;padding:6px 10px;color:#9df2d1}
+      #chunks{top:55px}
+      #stage{top:14px!important;right:16px!important;padding:9px;max-width:55vw}
+      #convoy{top:61px;right:16px}
+      #place{top:16px;left:50%;transform:translateX(-50%);width:auto;padding:8px 16px;font-size:16px}
+      #place:empty{display:none}
+      #credits{top:auto;bottom:0;right:0;font-size:10px;background:#0d232da8;max-width:100%;padding:2px 6px}
+      #help{left:50%;transform:translateX(-50%);bottom:30px;font:12px system-ui;background:#0d232dcc;padding:8px 12px;border-radius:8px;white-space:nowrap}
+      @media(max-width:900px){#help{display:none}#place{top:110px}#speed{bottom:44px}#home main{background:#081f2a66}}
+    
+      #touchPad,#touchTips,.touch #keyTips,.touch #help{display:none}
+      .touch #touchTips{display:block}
+      .touch{--left:max(12px,env(safe-area-inset-left));--right:max(12px,env(safe-area-inset-right));--bottom:max(26px,calc(env(safe-area-inset-bottom) + 10px));--btn:clamp(56px,9vw,86px)}
+      .touch #touchPad{display:block;position:fixed;inset:0;pointer-events:none;z-index:3;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+      #touchPad div{position:absolute;display:flex;align-items:end;gap:7px;bottom:var(--bottom)}
+      #touchPad .turn{left:var(--left)}
+      #touchPad .pedals{right:var(--right)}
+      #touchPad button,#touchPad select{pointer-events:auto;touch-action:none;color:white;background:#102632ce;border:1px solid #fff7;border-radius:16px;font:700 14px system-ui;box-shadow:0 3px 8px #0002;padding:0}
+      #touchPad [data-drive]{width:var(--btn);height:var(--btn)}
+      #touchPad .turn button{font-size:28px;border-radius:50%}
+      #touchPad small{display:block;font-size:10px;opacity:.85}
+      #touchPad [data-drive=gas]{height:calc(var(--btn)*1.32);background:#187169e8;font-size:18px}
+      #touchPad [data-drive=stop]{background:#983f38dc}
+      #touchPad [data-drive=park]{position:absolute;right:var(--right);bottom:calc(var(--bottom) + var(--btn)*1.32 + 9px);height:44px;width:108px;border-radius:12px}
+      #touchPad button.held,#touchPad button:active{background:#ffc16b;color:#112733;transform:scale(.96)}
+      #touchPad .tools{left:var(--left);top:max(10px,env(safe-area-inset-top));bottom:auto}
+      #touchPad .tools>*{height:44px;border-radius:10px;padding:0 11px;font-size:13px}
+      #touchPad select{max-width:24vw}
+      .touch #speed{left:var(--left);bottom:calc(var(--bottom) + var(--btn) + 10px);min-width:0;padding:4px 9px;font-size:10px}
+      .touch #velocity{font-size:24px}
+      .touch #carName{max-width:36vw;letter-spacing:0;font-size:10px}
+      .touch #stage{top:max(10px,env(safe-area-inset-top))!important;right:var(--right)!important;max-width:38vw;height:44px}
+      .touch #convoy{right:var(--right);top:calc(max(10px,env(safe-area-inset-top)) + 50px)}
+      .touch #convoy button{min-height:42px}
+      .touch #convoy section{max-height:calc(100dvh - 150px)}
+      .touch #fps{left:var(--left);top:calc(max(10px,env(safe-area-inset-top)) + 50px);font-size:11px}
+      .touch #place{top:110px;font-size:12px;padding:5px 8px}
+      .touch #credits{font-size:9px;pointer-events:auto}
+      .touch #home main{padding:max(12px,env(safe-area-inset-top)) 7vw max(16px,env(safe-area-inset-bottom))}
+      .touch #home{overflow-y:auto;overscroll-behavior:contain}
+      @media(max-width:510px){
+        #touchPad .tools>*{padding:0 6px;font-size:12px}
+        #touchPad select{max-width:20vw}
+        .touch #stage{max-width:33vw;font-size:12px}
+        .touch #convoy button{padding:6px 9px}
+      }
+      @media(max-height:520px){
+        .touch #home main{justify-content:flex-start;padding-left:max(6vw,env(safe-area-inset-left))}
+        .touch #home h1{font-size:52px;margin:12px 0 14px}
+        .touch #home p{margin:5px 0}
+        .touch #home details[open]~p{display:none}
+        .touch #home main:has(details[open]) h1,.touch #home main:has(details[open])>small{display:none}
+        .touch #home label{padding:8px 14px}
+        .touch #place{top:62px;left:30%;max-width:24vw}
+        .touch #speed{bottom:var(--bottom);left:50%;transform:translateX(-50%)}
+        .touch #carName{max-width:22vw}
+      }
+    
+      #roam{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:min(460px,48vw);text-align:center;z-index:4;pointer-events:none;font:600 13px system-ui}
+      #roam div:not(:empty),#roam button{background:#112733ee;color:#ffdb96;border:1px solid #ffffff40;border-radius:12px;padding:9px 12px}
+      #roam button{pointer-events:auto;cursor:pointer;background:#ffbe5b;color:#102833;font:700 14px system-ui;min-height:44px;margin-top:5px;touch-action:manipulation}
+      .touch #roam{bottom:calc(var(--bottom) + var(--btn) + 80px);width:72vw}
+      @media(max-height:520px){.touch #roam{bottom:85px;width:38vw;font-size:11px}.touch #roam button{font-size:12px}}
+      </style>
+  </head>
+  <body>
+    <dialog id="home" aria-label="India Drive">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <circle cx="1130" cy="255" r="143" fill="#ffe1a0"/>
+        <path fill="#af8372" d="M0 540L580 175 814 365 972 216 1160 385 1440 186V900H0Z"/>
+        <path fill="#ffeacf" d="M827 353L972 216 1088 320 998 276 959 318 954 275Z"/>
+        <path fill="#46616a" d="M0 610L632 245 999 524 1310 251 1440 361V900H0Z"/>
+        <path fill="#c0d1cf" d="M1096 439L1310 251 1440 361 1330 319 1301 366 1282 320Z"/>
+        <path fill="#243f49" d="M0 410L601 395 968 578 1440 402V900H0Z"/>
+        <path fill="#bd7246" d="M0 576L730 474 1140 599 1440 490V900H0Z"/>
+        <path fill="#edaa60" d="M0 750L1020 573 1440 650V900H0Z"/>
+        <path fill="#142e39" d="M540 900Q584 760 1100 708T960 602Q835 580 1060 550Q898 581 1004 592Q1550 662 1210 731T1150 900Z"/>
+        <path fill="none" stroke="#ffe8ae" stroke-width="6" stroke-dasharray="30 26" d="M818 900Q812 779 1156 719T982 597"/>
+        <path fill="#0b2530" d="M0 544L736 695 411 900H0ZM1440 674L1190 827 1280 900H1440Z"/>
+      </svg>
+      <main><small>Delhi &nbsp; / &nbsp; Himalayas &nbsp; / &nbsp; Ladakh</small>
+      <h1>INDIA<br><em>DRIVE</em></h1>
+      <button id="play" disabled>Loading roads&hellip;</button>
+      <details><summary>Settings <span>+</span></summary>
+      <label>Touch controls <input id="touchMode" type="checkbox"></label>
+      <label>First person <input id="cockpit" type="checkbox"></label>
+      <label>Cockpit FOV <output id="angle"></output><input id="fov" type="range" min="55" max="90"></label>
+      <label>Show FPS <input id="counter" type="checkbox"></label>
+      <label>Driving hints <input id="hints" type="checkbox"></label>
+      </details>
+      <p id="touchTips">Steer on the left, pedals on the right.<br>Hold Brake to reverse. Drag the road to look around.</p><p id="keyTips">WASD / arrows to drive &nbsp; &middot; &nbsp; Space to brake<br>E Tow / Dhaba Roulette<br>1&ndash;6 Cars / bikes &middot; <b>7 Truck &middot; 8 Bus</b><br>V camera &nbsp; &middot; &nbsp; M map &nbsp; &middot; &nbsp; R recover</p>
+      </main>
+    </dialog>
+    <script>if(!new URLSearchParams(location.search).has('room')&&!sessionStorage.getItem('routeChange'))document.querySelector('#home').showModal();sessionStorage.removeItem('routeChange')</script>
+    <div id="fps"></div>
+    <div id="speed"><b id="velocity">0</b>KM/H<span id="carName"></span></div>
+    <div id="chunks"></div>
+    <div id="place"></div>
+    <select id="stage" style="position:fixed;right:8px;top:48px"><option value="delhi_chandigarh">1. Delhi → Chandigarh</option><option value="chandigarh_manali">2. Chandigarh → Manali</option><option value="manali_keylong">3. Manali → Keylong</option><option value="keylong_sarchu">4. Keylong → Sarchu</option><option value="sarchu_leh">5. Sarchu → Leh</option><option value="leh_kargil">6. Leh → Kargil</option><option value="kargil_srinagar">7. Kargil → Srinagar</option><option value="leh_pangong">8. Leh → Pangong Lake</option><option value="leh_nubra">9. Leh → Nubra Valley</option><option value="upshi_tsomoriri">10. Upshi → Tso Moriri</option><option value="leh_hemis">11. Leh → Hemis</option></select>
+    <div id="credits">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Elevation: <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM, modified</a>. <a href="/credits.html" target="_blank" rel="noopener">Credits</a></div>
+    <div id="help">WASD Drive &nbsp; Space Brake &nbsp; V Camera &nbsp; R Recover &nbsp; Esc Menu</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

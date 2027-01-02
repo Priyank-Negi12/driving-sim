@@ -1,0 +1,3083 @@
+{
+ "delhi_chandigarh": [
+  {
+   "start": 79,
+   "end": 108,
+   "kind": "bridge",
+   "name": "Sachivalaya Road Flyover",
+   "ways": [
+    1313450497,
+    614071992,
+    125736543,
+    614071994
+   ]
+  },
+  {
+   "start": 175,
+   "end": 176,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    175803876
+   ]
+  },
+  {
+   "start": 183,
+   "end": 184,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1070839796
+   ]
+  },
+  {
+   "start": 196,
+   "end": 205,
+   "kind": "bridge",
+   "name": "Hanuman Mandir Flyover",
+   "ways": [
+    1313200454,
+    175800226,
+    1313200455
+   ]
+  },
+  {
+   "start": 330,
+   "end": 353,
+   "kind": "bridge",
+   "name": "Wazirabad Flyover",
+   "ways": [
+    290137952,
+    1013996167,
+    519172101
+   ]
+  },
+  {
+   "start": 429,
+   "end": 447,
+   "kind": "bridge",
+   "name": "Burari Flyover",
+   "ways": [
+    615472624,
+    519440487,
+    615472591
+   ]
+  },
+  {
+   "start": 466,
+   "end": 486,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    615472625,
+    519440491,
+    615472631
+   ]
+  },
+  {
+   "start": 508,
+   "end": 525,
+   "kind": "bridge",
+   "name": "Bhalswa Flyover",
+   "ways": [
+    519440492,
+    519440489,
+    615472635
+   ]
+  },
+  {
+   "start": 539,
+   "end": 550,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1272699865,
+    77629926,
+    77629901
+   ]
+  },
+  {
+   "start": 592,
+   "end": 593,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1067482156
+   ]
+  },
+  {
+   "start": 646,
+   "end": 647,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1274043087
+   ]
+  },
+  {
+   "start": 672,
+   "end": 673,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1268930380
+   ]
+  },
+  {
+   "start": 676,
+   "end": 677,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    78331478
+   ]
+  },
+  {
+   "start": 701,
+   "end": 716,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1312217828,
+    78331498,
+    1312217829
+   ]
+  },
+  {
+   "start": 723,
+   "end": 744,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1271411350,
+    78331476,
+    1271411348
+   ]
+  },
+  {
+   "start": 785,
+   "end": 786,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    625482867
+   ]
+  },
+  {
+   "start": 825,
+   "end": 826,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1274032656
+   ]
+  },
+  {
+   "start": 836,
+   "end": 861,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423376,
+    1272664354
+   ]
+  },
+  {
+   "start": 878,
+   "end": 879,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1072647990
+   ]
+  },
+  {
+   "start": 885,
+   "end": 904,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1072647991,
+    843178842,
+    1272663266
+   ]
+  },
+  {
+   "start": 932,
+   "end": 933,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1272661855
+   ]
+  },
+  {
+   "start": 948,
+   "end": 949,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1272669610
+   ]
+  },
+  {
+   "start": 961,
+   "end": 962,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1274028500
+   ]
+  },
+  {
+   "start": 972,
+   "end": 973,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423242
+   ]
+  },
+  {
+   "start": 998,
+   "end": 1014,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1272651618
+   ]
+  },
+  {
+   "start": 1041,
+   "end": 1042,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1272998166
+   ]
+  },
+  {
+   "start": 1080,
+   "end": 1098,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1207879790
+   ]
+  },
+  {
+   "start": 1103,
+   "end": 1120,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1069829954
+   ]
+  },
+  {
+   "start": 1136,
+   "end": 1144,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1069829949
+   ]
+  },
+  {
+   "start": 1182,
+   "end": 1212,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1201632476
+   ]
+  },
+  {
+   "start": 1250,
+   "end": 1252,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1271945726
+   ]
+  },
+  {
+   "start": 1306,
+   "end": 1307,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1272650334
+   ]
+  },
+  {
+   "start": 1341,
+   "end": 1355,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1078950287
+   ]
+  },
+  {
+   "start": 1380,
+   "end": 1383,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423218
+   ]
+  },
+  {
+   "start": 1408,
+   "end": 1428,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285558663
+   ]
+  },
+  {
+   "start": 1456,
+   "end": 1469,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1078965561
+   ]
+  },
+  {
+   "start": 1497,
+   "end": 1507,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1078965555
+   ]
+  },
+  {
+   "start": 1536,
+   "end": 1560,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285481905
+   ]
+  },
+  {
+   "start": 1567,
+   "end": 1599,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285511924
+   ]
+  },
+  {
+   "start": 1620,
+   "end": 1650,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285525350
+   ]
+  },
+  {
+   "start": 1683,
+   "end": 1698,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285554449
+   ]
+  },
+  {
+   "start": 1701,
+   "end": 1727,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    169026336,
+    228423214
+   ]
+  },
+  {
+   "start": 1781,
+   "end": 1811,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    169288002
+   ]
+  },
+  {
+   "start": 1831,
+   "end": 1846,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285625803,
+    1099986102,
+    1285625805
+   ]
+  },
+  {
+   "start": 1882,
+   "end": 1905,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1281356974,
+    1281083424,
+    1281087556,
+    1281087555,
+    228423251,
+    1281356975
+   ]
+  },
+  {
+   "start": 1907,
+   "end": 1920,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1281109164,
+    1281109165,
+    1281356980
+   ]
+  },
+  {
+   "start": 1968,
+   "end": 2019,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285903930,
+    228423321,
+    1285903925,
+    1285903926,
+    1285903929
+   ]
+  },
+  {
+   "start": 2042,
+   "end": 2059,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285898978,
+    1285898979,
+    1285898977
+   ]
+  },
+  {
+   "start": 2095,
+   "end": 2111,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285893081,
+    1285893080,
+    1285893079
+   ]
+  },
+  {
+   "start": 2283,
+   "end": 2284,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1314601799
+   ]
+  },
+  {
+   "start": 2305,
+   "end": 2319,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285886700,
+    1285886701,
+    1089057066
+   ]
+  },
+  {
+   "start": 2456,
+   "end": 2457,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    259245611
+   ]
+  },
+  {
+   "start": 2569,
+   "end": 2571,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423266
+   ]
+  },
+  {
+   "start": 2585,
+   "end": 2586,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423246
+   ]
+  },
+  {
+   "start": 2649,
+   "end": 2650,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423269
+   ]
+  },
+  {
+   "start": 2708,
+   "end": 2709,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423232
+   ]
+  },
+  {
+   "start": 2748,
+   "end": 2749,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423238
+   ]
+  },
+  {
+   "start": 2814,
+   "end": 2815,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    608146117
+   ]
+  },
+  {
+   "start": 2824,
+   "end": 2825,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423231
+   ]
+  },
+  {
+   "start": 2831,
+   "end": 2832,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    258847004
+   ]
+  },
+  {
+   "start": 2839,
+   "end": 2840,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    259780794
+   ]
+  },
+  {
+   "start": 2854,
+   "end": 2857,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423252
+   ]
+  },
+  {
+   "start": 2931,
+   "end": 2932,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423230
+   ]
+  },
+  {
+   "start": 3000,
+   "end": 3001,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423233
+   ]
+  },
+  {
+   "start": 3068,
+   "end": 3069,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423208
+   ]
+  },
+  {
+   "start": 3079,
+   "end": 3080,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228423235
+   ]
+  },
+  {
+   "start": 3164,
+   "end": 3181,
+   "kind": "bridge",
+   "name": "Grand Trunk Road Flyover",
+   "ways": [
+    1285929064,
+    228423250,
+    1285929063
+   ]
+  },
+  {
+   "start": 3195,
+   "end": 3220,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285930921,
+    228423225,
+    228425865,
+    228425864
+   ]
+  },
+  {
+   "start": 3227,
+   "end": 3248,
+   "kind": "bridge",
+   "name": "Grand Trunk Road Flyover",
+   "ways": [
+    228423443,
+    228423227,
+    1285932227
+   ]
+  },
+  {
+   "start": 3255,
+   "end": 3268,
+   "kind": "bridge",
+   "name": "Grand Trunk Road Flyover",
+   "ways": [
+    1319811192,
+    1319811186
+   ]
+  },
+  {
+   "start": 3285,
+   "end": 3303,
+   "kind": "bridge",
+   "name": "Grand Trunk Road Flyover",
+   "ways": [
+    228423334
+   ]
+  },
+  {
+   "start": 3333,
+   "end": 3334,
+   "kind": "bridge",
+   "name": "Grand Trunk Road Flyover",
+   "ways": [
+    228423237
+   ]
+  },
+  {
+   "start": 3450,
+   "end": 3451,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1096919295
+   ]
+  },
+  {
+   "start": 3675,
+   "end": 3676,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1096919293
+   ]
+  },
+  {
+   "start": 3829,
+   "end": 3830,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1096919290
+   ]
+  },
+  {
+   "start": 3895,
+   "end": 3898,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    40638425
+   ]
+  },
+  {
+   "start": 3901,
+   "end": 3902,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    169268980
+   ]
+  },
+  {
+   "start": 3903,
+   "end": 3904,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    258541367
+   ]
+  },
+  {
+   "start": 4232,
+   "end": 4233,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1104578137
+   ]
+  },
+  {
+   "start": 4683,
+   "end": 4700,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228406236
+   ]
+  },
+  {
+   "start": 4818,
+   "end": 4820,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    228406218
+   ]
+  },
+  {
+   "start": 5254,
+   "end": 5261,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    169253050
+   ]
+  },
+  {
+   "start": 5345,
+   "end": 5346,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    169253045
+   ]
+  },
+  {
+   "start": 5429,
+   "end": 5431,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    258483764,
+    258483762
+   ]
+  },
+  {
+   "start": 5561,
+   "end": 5564,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1084534221
+   ]
+  },
+  {
+   "start": 5576,
+   "end": 5580,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    177828877
+   ]
+  },
+  {
+   "start": 5589,
+   "end": 5590,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    177828880
+   ]
+  },
+  {
+   "start": 5636,
+   "end": 5637,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1085483185
+   ]
+  },
+  {
+   "start": 5955,
+   "end": 5956,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    177754505
+   ]
+  },
+  {
+   "start": 6053,
+   "end": 6058,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    177647685
+   ]
+  },
+  {
+   "start": 6220,
+   "end": 6221,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    177818748
+   ]
+  },
+  {
+   "start": 6222,
+   "end": 6223,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1086839029
+   ]
+  },
+  {
+   "start": 6306,
+   "end": 6311,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1086841194
+   ]
+  },
+  {
+   "start": 6382,
+   "end": 6384,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    177818751
+   ]
+  },
+  {
+   "start": 6519,
+   "end": 6522,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    187921962
+   ]
+  },
+  {
+   "start": 6585,
+   "end": 6587,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    187921944
+   ]
+  },
+  {
+   "start": 6642,
+   "end": 6646,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    187921952
+   ]
+  },
+  {
+   "start": 6830,
+   "end": 6862,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1261546613,
+    1261546611
+   ]
+  },
+  {
+   "start": 6883,
+   "end": 6891,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    187921936
+   ]
+  },
+  {
+   "start": 6928,
+   "end": 6936,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    187921938
+   ]
+  },
+  {
+   "start": 6947,
+   "end": 6948,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1286995301
+   ]
+  },
+  {
+   "start": 6984,
+   "end": 6986,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1449584177
+   ]
+  },
+  {
+   "start": 7024,
+   "end": 7077,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    187921914,
+    187921892
+   ]
+  },
+  {
+   "start": 7099,
+   "end": 7100,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1418578041
+   ]
+  }
+ ],
+ "chandigarh_manali": [
+  {
+   "start": 112,
+   "end": 113,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    129148236
+   ]
+  },
+  {
+   "start": 235,
+   "end": 257,
+   "kind": "bridge",
+   "name": "Chandigarh Road Flyover",
+   "ways": [
+    1098462906,
+    1098462911,
+    1098462912,
+    1098462903
+   ]
+  },
+  {
+   "start": 263,
+   "end": 304,
+   "kind": "bridge",
+   "name": "Chandigarh Road Flyover",
+   "ways": [
+    1321791780,
+    331636863
+   ]
+  },
+  {
+   "start": 310,
+   "end": 407,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1098462902,
+    331636861,
+    331636864,
+    502028539,
+    138959009,
+    1098462901,
+    1075634464,
+    1075635026,
+    1103149599,
+    1103149600
+   ]
+  },
+  {
+   "start": 650,
+   "end": 651,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1101681427
+   ]
+  },
+  {
+   "start": 659,
+   "end": 675,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    659001350,
+    659007009
+   ]
+  },
+  {
+   "start": 684,
+   "end": 686,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    626698974
+   ]
+  },
+  {
+   "start": 770,
+   "end": 774,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    258293295
+   ]
+  },
+  {
+   "start": 943,
+   "end": 947,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907797
+   ]
+  },
+  {
+   "start": 975,
+   "end": 980,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907792
+   ]
+  },
+  {
+   "start": 1005,
+   "end": 1007,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907789
+   ]
+  },
+  {
+   "start": 1137,
+   "end": 1138,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1504687956
+   ]
+  },
+  {
+   "start": 1234,
+   "end": 1237,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    238212133
+   ]
+  },
+  {
+   "start": 1388,
+   "end": 1397,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907771
+   ]
+  },
+  {
+   "start": 1407,
+   "end": 1408,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907768
+   ]
+  },
+  {
+   "start": 1570,
+   "end": 1574,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907765
+   ]
+  },
+  {
+   "start": 1613,
+   "end": 1616,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907763
+   ]
+  },
+  {
+   "start": 1662,
+   "end": 1665,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907759
+   ]
+  },
+  {
+   "start": 1790,
+   "end": 1793,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    572907757
+   ]
+  },
+  {
+   "start": 1815,
+   "end": 1816,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    460820948
+   ]
+  },
+  {
+   "start": 1834,
+   "end": 1835,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    238212135
+   ]
+  },
+  {
+   "start": 1975,
+   "end": 1976,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    288088692
+   ]
+  },
+  {
+   "start": 2113,
+   "end": 2120,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1286173271
+   ]
+  },
+  {
+   "start": 2121,
+   "end": 2166,
+   "kind": "tunnel",
+   "name": "",
+   "ways": [
+    1286162181
+   ]
+  },
+  {
+   "start": 2197,
+   "end": 2208,
+   "kind": "tunnel",
+   "name": "",
+   "ways": [
+    1126551301
+   ]
+  },
+  {
+   "start": 2212,
+   "end": 2214,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1358503028
+   ]
+  },
+  {
+   "start": 2232,
+   "end": 2242,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285961434,
+    1285961428
+   ]
+  },
+  {
+   "start": 2244,
+   "end": 2247,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285961430
+   ]
+  },
+  {
+   "start": 2273,
+   "end": 2274,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1358503023
+   ]
+  },
+  {
+   "start": 2281,
+   "end": 2283,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1358503006
+   ]
+  },
+  {
+   "start": 2313,
+   "end": 2318,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1358503008
+   ]
+  },
+  {
+   "start": 2331,
+   "end": 2333,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285944954
+   ]
+  },
+  {
+   "start": 2337,
+   "end": 2340,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1445987397
+   ]
+  },
+  {
+   "start": 2345,
+   "end": 2348,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1445987398
+   ]
+  },
+  {
+   "start": 2350,
+   "end": 2359,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1358503012,
+    1285926793
+   ]
+  },
+  {
+   "start": 2363,
+   "end": 2374,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285926790
+   ]
+  },
+  {
+   "start": 2380,
+   "end": 2399,
+   "kind": "tunnel",
+   "name": "",
+   "ways": [
+    1285923516
+   ]
+  },
+  {
+   "start": 2403,
+   "end": 2409,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285923513
+   ]
+  },
+  {
+   "start": 2431,
+   "end": 2440,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1285915468
+   ]
+  },
+  {
+   "start": 2468,
+   "end": 2470,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1445987380
+   ]
+  },
+  {
+   "start": 2856,
+   "end": 2857,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1528991921
+   ]
+  },
+  {
+   "start": 3230,
+   "end": 3231,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1289342818
+   ]
+  },
+  {
+   "start": 3448,
+   "end": 3449,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1366191577
+   ]
+  },
+  {
+   "start": 3479,
+   "end": 3481,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1366191580
+   ]
+  },
+  {
+   "start": 3496,
+   "end": 3497,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1366191585
+   ]
+  },
+  {
+   "start": 3525,
+   "end": 3526,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1366191587
+   ]
+  },
+  {
+   "start": 3533,
+   "end": 3534,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1366191591
+   ]
+  },
+  {
+   "start": 3536,
+   "end": 3538,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1366191600
+   ]
+  },
+  {
+   "start": 3557,
+   "end": 3558,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1366191597
+   ]
+  },
+  {
+   "start": 3703,
+   "end": 3706,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    626703599
+   ]
+  },
+  {
+   "start": 3967,
+   "end": 3999,
+   "kind": "tunnel",
+   "name": "",
+   "ways": [
+    1353368621
+   ]
+  },
+  {
+   "start": 4009,
+   "end": 4027,
+   "kind": "tunnel",
+   "name": "",
+   "ways": [
+    1353368618
+   ]
+  },
+  {
+   "start": 4028,
+   "end": 4029,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1353368626
+   ]
+  },
+  {
+   "start": 4057,
+   "end": 4058,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1353368632
+   ]
+  },
+  {
+   "start": 4214,
+   "end": 4215,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    444365634
+   ]
+  },
+  {
+   "start": 4230,
+   "end": 4231,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    444316160
+   ]
+  },
+  {
+   "start": 4285,
+   "end": 4286,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    387929446
+   ]
+  },
+  {
+   "start": 4363,
+   "end": 4364,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    238114177
+   ]
+  },
+  {
+   "start": 4407,
+   "end": 4409,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1383205302
+   ]
+  },
+  {
+   "start": 4536,
+   "end": 4537,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    444306136
+   ]
+  },
+  {
+   "start": 4564,
+   "end": 4620,
+   "kind": "tunnel",
+   "name": "",
+   "ways": [
+    238114178
+   ]
+  },
+  {
+   "start": 4620,
+   "end": 4621,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1015893489
+   ]
+  },
+  {
+   "start": 4621,
+   "end": 4665,
+   "kind": "tunnel",
+   "name": "",
+   "ways": [
+    1362577055
+   ]
+  },
+  {
+   "start": 4668,
+   "end": 4669,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1362577066
+   ]
+  },
+  {
+   "start": 4743,
+   "end": 4744,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1362577062
+   ]
+  },
+  {
+   "start": 4791,
+   "end": 4858,
+   "kind": "tunnel",
+   "name": "Aut Tunnel",
+   "ways": [
+    197908472
+   ]
+  },
+  {
+   "start": 4869,
+   "end": 4870,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1362577068
+   ]
+  },
+  {
+   "start": 5005,
+   "end": 5006,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1370250057
+   ]
+  },
+  {
+   "start": 5098,
+   "end": 5106,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1177484747
+   ]
+  },
+  {
+   "start": 5118,
+   "end": 5119,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1177484740
+   ]
+  },
+  {
+   "start": 5208,
+   "end": 5213,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1177484721
+   ]
+  },
+  {
+   "start": 5354,
+   "end": 5357,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    62066003
+   ]
+  },
+  {
+   "start": 5442,
+   "end": 5443,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1365514147
+   ]
+  },
+  {
+   "start": 5553,
+   "end": 5554,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    447544864
+   ]
+  },
+  {
+   "start": 5585,
+   "end": 5586,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1365763646
+   ]
+  },
+  {
+   "start": 5603,
+   "end": 5607,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    65067484
+   ]
+  },
+  {
+   "start": 5752,
+   "end": 5753,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1276788781
+   ]
+  },
+  {
+   "start": 5867,
+   "end": 5868,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    238114172
+   ]
+  },
+  {
+   "start": 5969,
+   "end": 5971,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1022770688
+   ]
+  },
+  {
+   "start": 6047,
+   "end": 6048,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1103519605
+   ]
+  },
+  {
+   "start": 6074,
+   "end": 6076,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    238114174
+   ]
+  },
+  {
+   "start": 6423,
+   "end": 6424,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1422612949
+   ]
+  }
+ ],
+ "manali_keylong": [
+  {
+   "start": 20,
+   "end": 22,
+   "kind": "bridge",
+   "name": "Beas Bridge",
+   "ways": [
+    900573224
+   ]
+  },
+  {
+   "start": 84,
+   "end": 85,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    387957482
+   ]
+  },
+  {
+   "start": 193,
+   "end": 194,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    406136391
+   ]
+  },
+  {
+   "start": 223,
+   "end": 224,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    62062064
+   ]
+  },
+  {
+   "start": 288,
+   "end": 289,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    406136393
+   ]
+  },
+  {
+   "start": 356,
+   "end": 359,
+   "kind": "tunnel",
+   "name": "",
+   "ways": [
+    582358389
+   ]
+  },
+  {
+   "start": 380,
+   "end": 384,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    405993219
+   ]
+  },
+  {
+   "start": 422,
+   "end": 648,
+   "kind": "tunnel",
+   "name": "Atal Tunnel",
+   "ways": [
+    406136392
+   ]
+  },
+  {
+   "start": 649,
+   "end": 651,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1078910556
+   ]
+  },
+  {
+   "start": 800,
+   "end": 801,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    387961645
+   ]
+  },
+  {
+   "start": 825,
+   "end": 826,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    849483629
+   ]
+  },
+  {
+   "start": 845,
+   "end": 846,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    631525710
+   ]
+  },
+  {
+   "start": 853,
+   "end": 854,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    631525714
+   ]
+  },
+  {
+   "start": 1010,
+   "end": 1011,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    42020815
+   ]
+  },
+  {
+   "start": 1292,
+   "end": 1293,
+   "kind": "bridge",
+   "name": "Tandi Bridge",
+   "ways": [
+    27296704
+   ]
+  }
+ ],
+ "keylong_sarchu": [
+  {
+   "start": 59,
+   "end": 60,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    227456609
+   ]
+  },
+  {
+   "start": 347,
+   "end": 348,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    387963678
+   ]
+  },
+  {
+   "start": 488,
+   "end": 489,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1408271230
+   ]
+  },
+  {
+   "start": 589,
+   "end": 598,
+   "kind": "bridge",
+   "name": "Darcha Bridge",
+   "ways": [
+    849485186
+   ]
+  },
+  {
+   "start": 878,
+   "end": 879,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    220503899
+   ]
+  },
+  {
+   "start": 1175,
+   "end": 1176,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    541581217
+   ]
+  },
+  {
+   "start": 1277,
+   "end": 1278,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    709015097
+   ]
+  },
+  {
+   "start": 1482,
+   "end": 1483,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    633893411
+   ]
+  },
+  {
+   "start": 1623,
+   "end": 1624,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    709015095
+   ]
+  },
+  {
+   "start": 1759,
+   "end": 1760,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    709015092
+   ]
+  }
+ ],
+ "sarchu_leh": [
+  {
+   "start": 0,
+   "end": 1,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    83450809
+   ]
+  },
+  {
+   "start": 388,
+   "end": 389,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    849486417
+   ]
+  },
+  {
+   "start": 1106,
+   "end": 1107,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    633893426
+   ]
+  },
+  {
+   "start": 1249,
+   "end": 1250,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    387971396
+   ]
+  },
+  {
+   "start": 1264,
+   "end": 1265,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    183114274
+   ]
+  },
+  {
+   "start": 1528,
+   "end": 1529,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    849486963
+   ]
+  },
+  {
+   "start": 3054,
+   "end": 3056,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    387971449
+   ]
+  },
+  {
+   "start": 3129,
+   "end": 3130,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1115324914
+   ]
+  },
+  {
+   "start": 3390,
+   "end": 3391,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    384623056
+   ]
+  },
+  {
+   "start": 3916,
+   "end": 3917,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    45775316
+   ]
+  },
+  {
+   "start": 4102,
+   "end": 4103,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    384466598
+   ]
+  },
+  {
+   "start": 4543,
+   "end": 4544,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    636256536
+   ]
+  },
+  {
+   "start": 4950,
+   "end": 4951,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    233672351
+   ]
+  }
+ ],
+ "leh_kargil": [
+  {
+   "start": 776,
+   "end": 777,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246680013
+   ]
+  },
+  {
+   "start": 802,
+   "end": 803,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246680025
+   ]
+  },
+  {
+   "start": 972,
+   "end": 973,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246680012
+   ]
+  },
+  {
+   "start": 1235,
+   "end": 1236,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    485412867
+   ]
+  },
+  {
+   "start": 1337,
+   "end": 1338,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246687304
+   ]
+  },
+  {
+   "start": 1539,
+   "end": 1540,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246687302
+   ]
+  },
+  {
+   "start": 1679,
+   "end": 1680,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246687300
+   ]
+  },
+  {
+   "start": 1860,
+   "end": 1863,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    710626101
+   ]
+  },
+  {
+   "start": 2037,
+   "end": 2038,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    383209934
+   ]
+  },
+  {
+   "start": 2145,
+   "end": 2147,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    684954040
+   ]
+  },
+  {
+   "start": 2203,
+   "end": 2205,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    27308030
+   ]
+  },
+  {
+   "start": 2294,
+   "end": 2295,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    685042625
+   ]
+  },
+  {
+   "start": 2819,
+   "end": 2820,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    633890520
+   ]
+  },
+  {
+   "start": 2895,
+   "end": 2896,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    633890522
+   ]
+  },
+  {
+   "start": 2931,
+   "end": 2932,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    486859325
+   ]
+  },
+  {
+   "start": 2968,
+   "end": 2969,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    486859331
+   ]
+  },
+  {
+   "start": 3043,
+   "end": 3044,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    482571421
+   ]
+  },
+  {
+   "start": 3106,
+   "end": 3107,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    482206998
+   ]
+  },
+  {
+   "start": 3126,
+   "end": 3127,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    482206978
+   ]
+  },
+  {
+   "start": 3146,
+   "end": 3147,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    482206969
+   ]
+  },
+  {
+   "start": 3582,
+   "end": 3583,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1115093721
+   ]
+  },
+  {
+   "start": 3612,
+   "end": 3613,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1115093717
+   ]
+  },
+  {
+   "start": 3962,
+   "end": 3963,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114770663
+   ]
+  },
+  {
+   "start": 4258,
+   "end": 4259,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    237994471
+   ]
+  }
+ ],
+ "kargil_srinagar": [
+  {
+   "start": 9,
+   "end": 10,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1567131932,
+    27306594
+   ]
+  },
+  {
+   "start": 60,
+   "end": 61,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    633890036
+   ]
+  },
+  {
+   "start": 312,
+   "end": 313,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114761162
+   ]
+  },
+  {
+   "start": 629,
+   "end": 630,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114761159
+   ]
+  },
+  {
+   "start": 666,
+   "end": 667,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114761157
+   ]
+  },
+  {
+   "start": 749,
+   "end": 750,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114761154
+   ]
+  },
+  {
+   "start": 777,
+   "end": 778,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    237994468
+   ]
+  },
+  {
+   "start": 838,
+   "end": 839,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114761152
+   ]
+  },
+  {
+   "start": 879,
+   "end": 880,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114761150
+   ]
+  },
+  {
+   "start": 1034,
+   "end": 1035,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114761149
+   ]
+  },
+  {
+   "start": 1358,
+   "end": 1359,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1114751267
+   ]
+  },
+  {
+   "start": 1414,
+   "end": 1415,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    633890041
+   ]
+  },
+  {
+   "start": 1435,
+   "end": 1436,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    318920442
+   ]
+  },
+  {
+   "start": 1452,
+   "end": 1453,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246620873
+   ]
+  },
+  {
+   "start": 1858,
+   "end": 1859,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1113487937
+   ]
+  },
+  {
+   "start": 2023,
+   "end": 2024,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    237994478
+   ]
+  },
+  {
+   "start": 2075,
+   "end": 2076,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    27305629
+   ]
+  },
+  {
+   "start": 2158,
+   "end": 2159,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    988326173
+   ]
+  },
+  {
+   "start": 2259,
+   "end": 2260,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    387786977
+   ]
+  },
+  {
+   "start": 2685,
+   "end": 2686,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    151484657
+   ]
+  },
+  {
+   "start": 2713,
+   "end": 2714,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    436598133
+   ]
+  },
+  {
+   "start": 2806,
+   "end": 2808,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    436486145
+   ]
+  },
+  {
+   "start": 2894,
+   "end": 2898,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    988326171
+   ]
+  },
+  {
+   "start": 2899,
+   "end": 3055,
+   "kind": "tunnel",
+   "name": "Z-Morh Tunnel",
+   "ways": [
+    988326168
+   ]
+  },
+  {
+   "start": 3056,
+   "end": 3057,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1353242296
+   ]
+  },
+  {
+   "start": 3108,
+   "end": 3110,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1353242294
+   ]
+  },
+  {
+   "start": 3179,
+   "end": 3180,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1353242292
+   ]
+  },
+  {
+   "start": 3220,
+   "end": 3221,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    388289169
+   ]
+  },
+  {
+   "start": 3240,
+   "end": 3241,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    485260367
+   ]
+  },
+  {
+   "start": 3251,
+   "end": 3252,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    388116428
+   ]
+  },
+  {
+   "start": 3268,
+   "end": 3269,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    485260370
+   ]
+  },
+  {
+   "start": 3343,
+   "end": 3344,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    485260371
+   ]
+  },
+  {
+   "start": 3412,
+   "end": 3413,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    485260381
+   ]
+  },
+  {
+   "start": 3449,
+   "end": 3450,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    485260373
+   ]
+  },
+  {
+   "start": 3451,
+   "end": 3452,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    485260376
+   ]
+  },
+  {
+   "start": 3611,
+   "end": 3612,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    388118297
+   ]
+  },
+  {
+   "start": 3863,
+   "end": 3864,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    388310704
+   ]
+  },
+  {
+   "start": 3897,
+   "end": 3899,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246594487
+   ]
+  },
+  {
+   "start": 3982,
+   "end": 3984,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    246581631
+   ]
+  },
+  {
+   "start": 4058,
+   "end": 4059,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    388311383
+   ]
+  },
+  {
+   "start": 4079,
+   "end": 4080,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    462045838
+   ]
+  },
+  {
+   "start": 4103,
+   "end": 4106,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    151482363
+   ]
+  },
+  {
+   "start": 4274,
+   "end": 4275,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    388312534
+   ]
+  },
+  {
+   "start": 4585,
+   "end": 4586,
+   "kind": "bridge",
+   "name": "Nalbal Bridge",
+   "ways": [
+    817201960
+   ]
+  },
+  {
+   "start": 4705,
+   "end": 4707,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1116338896
+   ]
+  },
+  {
+   "start": 4729,
+   "end": 4730,
+   "kind": "bridge",
+   "name": "Dalgate Cantilever Bridge",
+   "ways": [
+    258070537
+   ]
+  }
+ ],
+ "leh_nubra": [
+  {
+   "start": 1154,
+   "end": 1155,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    736728469
+   ]
+  },
+  {
+   "start": 1469,
+   "end": 1470,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    289366564
+   ]
+  },
+  {
+   "start": 1883,
+   "end": 1884,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    289366559
+   ]
+  }
+ ],
+ "upshi_tsomoriri": [
+  {
+   "start": 223,
+   "end": 224,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    511120791
+   ]
+  },
+  {
+   "start": 495,
+   "end": 496,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    384717311
+   ]
+  },
+  {
+   "start": 662,
+   "end": 663,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    384565707
+   ]
+  },
+  {
+   "start": 664,
+   "end": 665,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    77594909
+   ]
+  },
+  {
+   "start": 682,
+   "end": 683,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    384802023
+   ]
+  },
+  {
+   "start": 751,
+   "end": 752,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    77594916
+   ]
+  },
+  {
+   "start": 969,
+   "end": 970,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    169952010
+   ]
+  },
+  {
+   "start": 1366,
+   "end": 1367,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    384805218
+   ]
+  },
+  {
+   "start": 1720,
+   "end": 1721,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    385034982
+   ]
+  },
+  {
+   "start": 1797,
+   "end": 1798,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    385034981
+   ]
+  },
+  {
+   "start": 1868,
+   "end": 1869,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    385226753
+   ]
+  },
+  {
+   "start": 2195,
+   "end": 2196,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    385307989
+   ]
+  },
+  {
+   "start": 2634,
+   "end": 2636,
+   "kind": "bridge",
+   "name": "Mahe bridge",
+   "ways": [
+    164506376,
+    385309266
+   ]
+  },
+  {
+   "start": 2640,
+   "end": 2641,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    164506377
+   ]
+  },
+  {
+   "start": 2713,
+   "end": 2714,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    385313171
+   ]
+  },
+  {
+   "start": 2969,
+   "end": 2970,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    161647597
+   ]
+  },
+  {
+   "start": 3149,
+   "end": 3150,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    385445253
+   ]
+  },
+  {
+   "start": 3413,
+   "end": 3414,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1211831038
+   ]
+  },
+  {
+   "start": 3544,
+   "end": 3545,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    157515499
+   ]
+  }
+ ],
+ "leh_pangong": [
+  {
+   "start": 1083,
+   "end": 1084,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    367791225
+   ]
+  },
+  {
+   "start": 1553,
+   "end": 1554,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    229458254
+   ]
+  },
+  {
+   "start": 1565,
+   "end": 1566,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    229458264
+   ]
+  },
+  {
+   "start": 1592,
+   "end": 1593,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    456778872
+   ]
+  },
+  {
+   "start": 1719,
+   "end": 1720,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    367815522
+   ]
+  },
+  {
+   "start": 1734,
+   "end": 1735,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    367815521
+   ]
+  },
+  {
+   "start": 1942,
+   "end": 1943,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    367815520
+   ]
+  },
+  {
+   "start": 2107,
+   "end": 2108,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    675774613
+   ]
+  },
+  {
+   "start": 2138,
+   "end": 2139,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    456778835
+   ]
+  },
+  {
+   "start": 2261,
+   "end": 2263,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    456778842
+   ]
+  },
+  {
+   "start": 2298,
+   "end": 2299,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    456778832
+   ]
+  },
+  {
+   "start": 2517,
+   "end": 2518,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1382253773
+   ]
+  }
+ ],
+ "leh_hemis": [
+  {
+   "start": 6,
+   "end": 7,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    157457674
+   ]
+  },
+  {
+   "start": 12,
+   "end": 13,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    710510299
+   ]
+  },
+  {
+   "start": 77,
+   "end": 78,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1441501244
+   ]
+  },
+  {
+   "start": 100,
+   "end": 101,
+   "kind": "bridge",
+   "name": "",
+   "ways": [
+    1441501247
+   ]
+  }
+ ]
+}
