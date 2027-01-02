@@ -156,3 +156,10 @@ body.touch #roam {width:max-content}
   body.touch #roam {top:8px;max-width:27vw}
   body.touch #touchPad .tools select {max-width:14vw}
 }
+
+body #roam button.dhol {position:relative;padding-bottom:16px;min-width:190px;background:#142431;color:#fff;border:2px solid #849da9;font-weight:900}
+body #roam button.dhol.strike {background:#ffbd44;color:#16100b;border-color:#fff2b4;box-shadow:0 0 24px #ffad3688}
+
+body #roam button.dhol::before,body #roam button.dhol::after {content:"";position:absolute;bottom:4px;pointer-events:none}
+body #roam button.dhol::before {left:0;width:100%;height:5px;background:linear-gradient(to right,#536a73 28%,#ffbe41 28% 72%,#536a73 72%)}
+body #roam button.dhol::after {bottom:2px;left:clamp(3px,var(--beat),100% - 3px);transform:translateX(-50%);width:5px;height:10px;border-radius:2px;background:white;box-shadow:0 0 3px black}

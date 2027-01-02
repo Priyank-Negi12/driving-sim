@@ -1,4 +1,4 @@
-import {advanceDiscoveries,startDiscovery} from './explore.mjs';
+import {advanceDiscoveries,startDiscovery,rollUfo,strike} from './explore.mjs';
 import {draw} from './rewards.mjs';
 import {existsSync,readFileSync} from 'node:fs';
 const packed=new URL('./dist/data/network/manifest.json',import.meta.url);
@@ -34,6 +34,10 @@ function activity(room,now){
   }
   room.discoveries??=[];
   advanceDiscoveries(room.discoveries,sec,id=>active.find(p=>p.id===id)?.state.slice(1,4));
+  const eligible=active.filter(p=>!p.stuck&&!p.tug&&!active.some(q=>q.tug?.[0]===p.id)&&
+    !(room.guide?.nav&&(room.guide.driver===p||room.guide.nav===p))&&now-p.received<500);
+  rollUfo(room.discoveries,sec,sec-(room.lastRoll??sec),eligible.map(p=>({id:p.id,route:p.state[11],pos:p.state.slice(1,4)})));
+  room.lastRoll=sec;
   return {discoveries:room.discoveries,seed:room.seed,weather:room.weather,players};
 }
 function act(room,p,a){
@@ -43,6 +47,10 @@ function act(room,p,a){
   if(a.action==='clear'){p.stuck=false;p.tug=null;return}
   if(a.action==='sos'&&!p.tug&&t-(p.saved??-10)>2){p.stuck=true;return}
   if(p.stuck||[...room].some(q=>q.tug?.[0]===p.id))return;
+  if(a.action==='strike'){
+    strike(room.discoveries??[],p.id,t,s.slice(1,4));
+    return;
+  }
   if(a.action==='discover'&&a.site&&room.seed!==undefined){
     if(room.guide?.nav&&(room.guide.driver===p||room.guide.nav===p))return;
     const map=routes.find(m=>m.name===a.site.route);

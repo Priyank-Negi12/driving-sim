@@ -6,7 +6,7 @@ import type {Manifest} from './chunkFormat';
 import type {multiplayer} from '../multiplayer';
 import {roadPose} from './road';
 import type {RouteData} from './chunkFormat';
-import {exploration} from './discoveryActions';
+import {exploration,type Handoff} from './discoveryActions';
 
 const storms=['Dust storm','Monsoon / slick roads','Crosswinds','Hail / ice','Rockfall / dodge the boulders'];
 import {draw,menu,tiers,odds} from '../../rewards.mjs';
@@ -28,7 +28,7 @@ export function roam(scene:T.Scene,online:Online,prepared:ReadonlyMap<Manifest,R
     if(!action||e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.code!=='KeyE'&&e.key.toLowerCase()!=='e')return;
     if(document.querySelector('dialog[open]')||e.target instanceof HTMLElement&&(
-      e.target.isContentEditable||e.target.matches('textarea,select,input:not([type=range],[type=checkbox],[type=button])')))return;
+      e.target.isContentEditable||e.target.matches('textarea,input:not([type=range],[type=checkbox],[type=button])')))return;
     e.preventDefault();
     action();
   },true);
@@ -62,11 +62,11 @@ export function roam(scene:T.Scene,online:Online,prepared:ReadonlyMap<Manifest,R
   let activity=Math.random()**3,soloStart=-Infinity,soloKind=0,soloMeal:Meal|undefined;
   let locked=false,request=-Infinity,lastSave=0,owner=0,dropUntil=0,flipSince=0;
   let previous:Car|undefined;
-  let pickup=false,holding=false;
+  let handoff:Handoff|undefined,holding=false;
   const discover=exploration(scene,online,prepared);
   return {
     get locked(){return locked||holding},
-    takePickup(){const pending=pickup;pickup=false;return pending},
+    takeVehicle(){const pending=handoff;handoff=undefined;return pending},
     update(car:Car,m:Manifest,i:number,compact:boolean,water:boolean){
       const now=online.time,id=online.id,world=online.roam,p=car.mesh.position;
       if(owner!==id||previous!==car){
@@ -145,7 +145,7 @@ export function roam(scene:T.Scene,online:Online,prepared:ReadonlyMap<Manifest,R
       holding=false;
       const disabled=!!(online.mode?.nav&&online.mode.role);
       if(online.seat?.rider===id){
-        discover(car,disabled,messages);
+        discover(car,disabled,messages,m.name);
         locked=false;action=undefined;button.hidden=true;note.textContent=messages.join(' / ');
         stand.visible=false;return false;
       }
@@ -247,12 +247,16 @@ export function roam(scene:T.Scene,online:Online,prepared:ReadonlyMap<Manifest,R
           }else if(metres<110)messages.push('Chai Dhaba / '+Math.round(metres)+' m');
         }
       }
-      const interaction=discover(car,disabled||locked||helper||water,messages);
+      const interaction=discover(car,disabled||locked||helper||water,messages,m.name);
       holding=!!interaction.hold;
-      if(interaction.pickup)pickup=true;
+      handoff=interaction.handoff;
+      const dancing=interaction.beatPhase!==undefined;
+      button.classList.toggle('dhol',dancing);
+      if(dancing)button.style.setProperty('--beat',100*interaction.beatPhase!+'%');
+      button.classList.toggle('strike',interaction.label==='HIT NOW (E)');
       if(holding)action=undefined;
-      else if(interaction.run&&interaction.label&&!(offer&&range<=120)){
-        button.textContent=interaction.label;
+      if(interaction.run&&interaction.label&&(dancing||!(offer&&range<=120))){
+        if(button.textContent!==interaction.label)button.textContent=interaction.label;
         action=interaction.run;
       }
       button.hidden=!action;

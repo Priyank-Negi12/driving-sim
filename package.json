@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "start": "node server.mjs",
-    "test": "node check-water.mjs && node check-bikes.mjs && node check-rooms.mjs && node check-sync.mjs",
+    "test": "node check-water.mjs && node check-bikes.mjs && node check-discoveries.mjs && node check-rooms.mjs && node check-sync.mjs",
     "check": "tsc",
     "build": "tsc && node build.mjs",
     "build:render": "tsc && vite build --config vite.render.config.mjs"

@@ -1,4 +1,4 @@
-import {candidates} from './explore.mjs';
+import {candidates,parking,parkingPose} from './explore.mjs';
 import {readFileSync,existsSync} from 'node:fs';
 import {WebSocket} from 'ws';
 import {attachRooms} from './rooms.mjs';
@@ -53,6 +53,11 @@ try{
     assert.equal(peer.roam.discoveries[0].route,route.name);
   }
   assert.equal(solo.roam.discoveries.length,0);
+  const taxi=parkingPose(site,parking.find(s=>s.vehicle===2));
+  b.send(JSON.stringify([0,taxi.x,site.y,taxi.z,0,0,0,1,0,0,0,'leh_hemis',site.i]));
+  b.send(JSON.stringify({...request,site:{...request.site,vehicle:2}}));
+  await wait(180);
+  for(const peer of [a,b])assert.deepEqual(peer.roam.discoveries.map(e=>[e.vehicle,...e.members]),[[0,a.id],[2,b.id]]);
   b.close();await wait(160);
   assert.equal(a.drivers.length,1);
   for(let n=1;n<=7;n++)await join('ABC123','rider'+n);
