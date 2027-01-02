@@ -1,3 +1,5 @@
+import {candidates} from './explore.mjs';
+import {readFileSync,existsSync} from 'node:fs';
 import {WebSocket} from 'ws';
 import {attachRooms} from './rooms.mjs';
 import {createServer} from 'node:http';
@@ -35,6 +37,22 @@ try{
   a.send('bad packet');await wait(70);
   a.send(JSON.stringify([2,99,...pose.slice(2)]));await wait(150);
   assert.equal(b.drivers.find(d=>d[1]==='Alice')[2][1],99);
+  // Karu is shared by several routes. Restore while already driving a Porter.
+  const packed='dist/data/network/manifest.json';
+  const route=JSON.parse(readFileSync(existsSync(packed)?packed:'public/data/network/manifest.json','utf8')).find(m=>m.name==='leh_hemis');
+  const site=candidates(route,a.roam.seed,0).next().value;
+  const request={action:'discover',site:{route:route.name,i:site.i,sign:site.sign,kind:0}};
+  a.send(JSON.stringify([0,site.x+7,site.y,site.z,0,0,0,1,0,0,0,'sarchu_leh',4000]));
+  a.send(JSON.stringify(request));
+  await wait(180);
+  a.send(JSON.stringify(request));
+  await wait(130);
+  for(const peer of [a,b]){
+    assert.equal(peer.roam.discoveries.length,1);
+    assert.deepEqual(peer.roam.discoveries[0].members,[a.id]);
+    assert.equal(peer.roam.discoveries[0].route,route.name);
+  }
+  assert.equal(solo.roam.discoveries.length,0);
   b.close();await wait(160);
   assert.equal(a.drivers.length,1);
   for(let n=1;n<=7;n++)await join('ABC123','rider'+n);

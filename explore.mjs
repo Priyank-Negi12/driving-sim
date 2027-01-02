@@ -57,6 +57,7 @@ export function advanceDiscoveries(events,now,position){
       const p=position(e.members[0]);
       if(!p){events.splice(j,1);continue}
       const dx=p[0]-e.x,dz=p[2]-e.z,d=Math.hypot(dx,dz);
+      if(d>.1)e.yaw=Math.atan2(dx,dz);
       if(d>65||age>=12)e.result='escaped';
       else if(age>1.8){
         const t=Math.min(1,dt*8/Math.max(.01,d));

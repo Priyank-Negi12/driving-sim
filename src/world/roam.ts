@@ -25,8 +25,13 @@ export function roam(scene:T.Scene,online:Online,prepared:ReadonlyMap<Manifest,R
   let action:(()=>void)|undefined;
   button.onclick=()=>action?.();
   window.addEventListener('keydown',e=>{
-    if(e.code==='KeyE'&&!e.repeat&&!document.querySelector('dialog[open]')&&!(e.target instanceof HTMLInputElement))action?.();
-  });
+    if(!action||e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(e.code!=='KeyE'&&e.key.toLowerCase()!=='e')return;
+    if(document.querySelector('dialog[open]')||e.target instanceof HTMLElement&&(
+      e.target.isContentEditable||e.target.matches('textarea,select,input:not([type=range],[type=checkbox],[type=button])')))return;
+    e.preventDefault();
+    action();
+  },true);
   const fog=scene.fog as T.Fog,clear=fog.color.clone();
   const sun=scene.children.find(o=>o instanceof T.DirectionalLight) as T.DirectionalLight;
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=144;

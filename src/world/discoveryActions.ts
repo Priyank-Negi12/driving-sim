@@ -12,11 +12,12 @@ const actions=['Restore & drive pickup','Wake the yeti','Take shortcut','Enter t
 export function exploration(scene:Scene,online:ReturnType<typeof multiplayer>,prepared:ReadonlyMap<Manifest,RouteData>){
   const draw=discoveryWorld(scene,prepared);
   const solo:Activity[]=[];
-  let owner=0,applied='';
+  let owner=0,applied='',requested=-Infinity,retried=false;
+  let pendingSite:object|undefined;
   const route=(name:string)=>Array.from(prepared.keys()).find(m=>m.name===name);
   return (car:Car,disabled:boolean,messages:string[])=>{
     const id=online.id,time=online.time,world=online.roam,p=car.mesh.position;
-    if(owner!==id){owner=id;solo.length=0;applied=''}
+    if(owner!==id){owner=id;solo.length=0;requested=-Infinity;applied=''}
     if(!id)advanceDiscoveries(solo,time,()=>p.toArray());
     const events=id?world?.discoveries??[]:solo;
     const {near,distance}=draw(p,time,id?world?.seed:0,disabled,events);
@@ -33,6 +34,7 @@ export function exploration(scene:Scene,online:ReturnType<typeof multiplayer>,pr
     const rider=online.seat?.rider===id;
     const self=events.find(e=>e.members.includes(rider?online.seat!.driver:id)&&e.end>time);
     if(self){
+      requested=-Infinity;
       const age=Math.max(0,time-self.start),remaining=Math.ceil(self.end-time);
       const key=self.route+'/'+self.kind+'/'+self.start;
       const first=applied!==key&&!rider;
@@ -41,11 +43,11 @@ export function exploration(scene:Scene,online:ReturnType<typeof multiplayer>,pr
       switch(self.kind){
         case 0:
           if(age<3){
-            status='Restoring pickup · '+Math.ceil(3-age)+'s';
+            status=['Fitting wheels','Repairing engine','Starting pickup'][Math.floor(age)]+' · '+Math.ceil(3-age)+'s';
             ui.hold=true;
           }else{
             if(first){ui.pickup=true;applied=key}
-            status='Restored pickup · turbo '+remaining+'s';
+            status='Porter restored · +45% power · '+remaining+'s';
             if(!rider&&car.spec.style==='pickup')car.powerFactor*=1.45;
           }
           break;
@@ -104,11 +106,23 @@ export function exploration(scene:Scene,online:ReturnType<typeof multiplayer>,pr
       else{
         ui.label=actions[site.kind]+(site.kind===2?' to '+destination(map,site.i).name:'')+' (E)';
         ui.run=()=>{
-          if(id)online.discover(site);
+          if(id){
+            pendingSite=site;
+            requested=performance.now();
+            retried=false;
+            online.discover(site);
+          }
           else startDiscovery(solo,map,0,site,0,p.toArray(),car.speed,online.time);
         };
       }
     }
+    const elapsed=performance.now()-requested;
+    if(!ui.run||site!==pendingSite)requested=-Infinity;
+    else if(elapsed<2600){
+      if(!retried&&elapsed>550){online.discover(site);retried=true}
+      hint='Waiting for room confirmation…';
+      ui.run=undefined;
+    }else if(elapsed<7500)hint='No confirmation · stop closer and press E again';
     messages.push(hint);
     return ui;
   };
