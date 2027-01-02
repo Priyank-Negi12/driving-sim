@@ -1,3 +1,4 @@
+import type {Activity,Request} from '../explore.mjs';
 import {voiceChat,type VoiceMessage} from './voice';
 import type {Recoil} from './world/trafficContact';
 import * as THREE from 'three';
@@ -9,7 +10,7 @@ import type {Manifest} from './world/chunkFormat';
 import './rooms.css';
 
 type Pose=[number,number,number,number,number,number,number,number,number,number,number,string,number,...number[]];
-export type Roam={seed:number,weather:[number,number],players:[number,boolean,[number,number,number,number,number]|null,[number,number]|null,number][]};
+export type Roam={discoveries?:Activity[],seed:number,weather:[number,number],players:[number,boolean,[number,number,number,number,number]|null,[number,number]|null,number][]};
 export type RadioState={id:number,name:string,src:string,pos:number,playing:boolean,at:number};
 export type Guide={role:string,driver:number,name:string,nav?:number,count:number,end?:number,result:string,target?:number[]};
 type Seat={driver:number,rider:number,name:string,pose?:Pose};
@@ -336,6 +337,9 @@ export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.T
     tune(op:string,src='',pos=0,playing=false){
       if(own&&socket?.readyState===1)socket.send(JSON.stringify({radio:{op,src,pos,playing,cabin:!!seat}}))
     },get id(){return own},get roam(){return own?roam:undefined},
+    discover(site:Request){
+      if(own&&socket?.readyState===1)socket.send(JSON.stringify({action:'discover',site}));
+    },
     act(action:string,target=0){if(own&&socket?.readyState===1)socket.send(JSON.stringify({action,target}))},
     sendRecoil(e:Recoil){
     if(own&&socket?.readyState===1)socket.send(JSON.stringify({recoil:e}));

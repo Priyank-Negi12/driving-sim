@@ -793,6 +793,19 @@ export class Car {
   // Call after world.step().
   // ==========================================================
 
+  tractorBeam(x:number,y:number,z:number){
+    const pos=this.body.translation();
+    const velocity=this.body.linvel();
+    const clamp=(v:number)=>Math.max(-10,Math.min(10,v));
+    this.body.setLinvel({
+      x:clamp((x-pos.x)*4),
+      y:clamp((y-pos.y)*8+.2),
+      z:clamp((z-pos.z)*4)
+    },true);
+    if(velocity.y< -10)this.peakDrop=0;
+    this.body.setAngvel({x:0,y:1.5,z:0},true);
+  }
+
   keepAboveRoad(road:number[][],index:number){
     const p=this.body.translation();
     for(const k of [index-1,index]){

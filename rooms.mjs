@@ -1,3 +1,4 @@
+import {advanceDiscoveries,startDiscovery} from './explore.mjs';
 import {draw} from './rewards.mjs';
 import {existsSync,readFileSync} from 'node:fs';
 const packed=new URL('./dist/data/network/manifest.json',import.meta.url);
@@ -31,7 +32,9 @@ function activity(room,now){
     if(p.stuck||p.tug||p.buff?.[1]>sec-15||p.saved>sec-4)
       players.push([p.id,!!p.stuck,p.tug??null,p.buff??null,p.saved??0]);
   }
-  return {seed:room.seed,weather:room.weather,players};
+  room.discoveries??=[];
+  advanceDiscoveries(room.discoveries,sec,id=>active.find(p=>p.id===id)?.state.slice(1,4));
+  return {discoveries:room.discoveries,seed:room.seed,weather:room.weather,players};
 }
 function act(room,p,a){
   const t=performance.now()/1000,s=p.state;
@@ -40,6 +43,12 @@ function act(room,p,a){
   if(a.action==='clear'){p.stuck=false;p.tug=null;return}
   if(a.action==='sos'&&!p.tug&&t-(p.saved??-10)>2){p.stuck=true;return}
   if(p.stuck||[...room].some(q=>q.tug?.[0]===p.id))return;
+  if(a.action==='discover'&&a.site&&room.seed!==undefined){
+    if(room.guide?.nav&&(room.guide.driver===p||room.guide.nav===p))return;
+    const map=routes.find(m=>m.name===a.site.route);
+    startDiscovery(room.discoveries??=[],map,room.seed,a.site,p.id,s.slice(1,4),s[8],t);
+    return;
+  }
   if(a.action==='tow'&&Math.abs(s[8])<2){
     const q=[...room].find(q=>q.id===a.target&&q.stuck&&!q.tug&&t-q.received/1000<1.6);
     if(q&&distance(q.state,s)<=120)q.tug=[p.id,t,...q.state.slice(1,4)];

@@ -1,3 +1,5 @@
+import {celebration} from './discoveries';
+import {partyMusic} from './discoveryActions';
 import {performers} from './procession';
 import {baraatAudio} from './baraatAudio';
 import * as T from 'three';
@@ -152,7 +154,21 @@ export function encounters(scene:T.Scene,maps:Manifest[]){
         }
       }
     }
-    music(time,track,volume);
+    if(celebration){
+      const {x,y,z,phase}=celebration;
+      base.scale.setScalar(.88);
+      for(let n=0;n<10;n++){
+        const angle=phase*.45+n*Math.PI/5;
+        const radius=n===0?1.5:3.4;
+        base.position.set(x+radius*Math.cos(angle),y,z+radius*Math.sin(angle));
+        base.rotation.set(0,n===0?-angle:-angle-Math.PI/2,0);
+        base.updateMatrix();
+        if(n===0)animal(phase,'horse');
+        else guest(phase,n,n<3?'drum':'dance');
+      }
+    }
+    if(partyMusic&&partyMusic.volume>volume)music(time,partyMusic.start,partyMusic.volume);
+    else music(time,track,volume);
     if(shapes.count){shapes.instanceMatrix.needsUpdate=true;shapes.instanceColor!.needsUpdate=true}
     if(text!==notice){notice=text;banner.hidden=!text;banner.textContent=text}
     if(pieces.count){pieces.instanceMatrix.needsUpdate=true;pieces.instanceColor!.needsUpdate=true}

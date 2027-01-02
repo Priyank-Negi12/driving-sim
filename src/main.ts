@@ -141,6 +141,10 @@ window.addEventListener('keydown', (e) => {
 function changeVehicle(index:number){
   const spec=VEHICLES[index];
   if(home.open||!spec||free.locked||online.seat?.rider===online.id)return;
+  replaceVehicle(index);
+}
+function replaceVehicle(index:number){
+  const spec=VEHICLES[index];
   const at = resetPose();
   car.dispose();
   car = new Car(world, spec, car.mesh);
@@ -250,6 +254,7 @@ renderer.setAnimationLoop((time) => {
   const sunk = Math.hypot(closest[0]-car.mesh.position.x,closest[2]-car.mesh.position.z)>5 && water !== null && car.mesh.position.y < water;
   // R, or falling off the map, puts the car back on the nearest bit of road.
   const towing=free.update(car,m,i,compact,sunk);
+  if(free.takePickup())replaceVehicle(0);
   const {combo,boost,record,label:passLabel,expiry}=contactScore.streak;
   const now=online.time;
   let message=online.cue;
