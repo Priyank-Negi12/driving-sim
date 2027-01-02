@@ -85,6 +85,8 @@ export function advanceDiscoveries(events,now,position){
     if(now>=e.end){events.splice(j,1);continue}
     const dt=Math.min(.25,Math.max(0,now-e.last));
     e.last=now;
+    // Release the driver after the handoff. The empty parking spot keeps its own respawn timer.
+    if(e.vehicle!==undefined&&age>=7)e.members.length=0;
     if(e.result)continue;
     if(e.kind===3){
       const p=position(e.members[0]);

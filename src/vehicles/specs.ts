@@ -5,6 +5,7 @@ export interface VehicleSpec {
   name: string;
   style: Style;
   heavy?: boolean;
+  tuned?: boolean;
   bike: boolean;
   color: number;
   mass: number;          // kg
@@ -51,3 +52,6 @@ export const VEHICLES: VehicleSpec[] = [
     halfSize:{x:1.25,y:.45,z:5.25},wheelRadius:.49,wheelbase:5.65,
     engineForce:13700,maxSpeed:26,maxSteer:.69,grip:2.15,stiffness:29 },
 ];
+export function vehicleIndex(spec:VehicleSpec){
+  return VEHICLES.findIndex(base=>base.style===spec.style);
+}

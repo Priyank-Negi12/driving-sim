@@ -2,7 +2,8 @@ import type {Activity,Request} from '../explore.mjs';
 import {voiceChat,type VoiceMessage} from './voice';
 import type {Recoil} from './world/trafficContact';
 import * as THREE from 'three';
-import { VEHICLES, VEHICLE_SCALE } from './vehicles/specs';
+import {vehicleSpec} from './vehicles/garage';
+import { VEHICLES, VEHICLE_SCALE,vehicleIndex } from './vehicles/specs';
 import {coachwork} from './world/coachwork';
 import {createModel,createWheel} from './vehicles/carModel';
 import type {Car} from './vehicles/car';
@@ -17,18 +18,20 @@ type Seat={driver:number,rider:number,name:string,pose?:Pose};
 type Snapshot={occupants?:number,seat?:Seat|null,request?:{id:number,name:string},notice?:string,cabin?:RadioState|null,mode?:Guide|null,cue?:string,leader?:[string,number]|null,voice?:VoiceMessage,radio?:RadioState|null,roam?:Roam,recoil?:Recoil,drivers?:[number,string,Pose][],id?:number,clock?:number,ping?:number,other?:number,hit?:number[],at?:number[],style?:number};
 const models=new Map<number,THREE.Group>();
 const silhouettes=new Map<number,THREE.Mesh>();
-function distant(style:number){
-  if(!silhouettes.has(style)){
-    const proxy=coachwork(style===1?'sedan':style===2?'taxi':'van');
+function distant(style:number,tuned:boolean){
+  const key=style+(tuned?8:0);
+  if(!silhouettes.has(key)){
+    const proxy=coachwork(style===1?'sedan':style===2?'taxi':'van',tuned?vehicleSpec(style,true).color:undefined);
     const mesh=new THREE.Mesh(proxy.geometry,proxy.material);
     mesh.geometry.translate(0,-.64,0);
-    silhouettes.set(style,mesh);
+    silhouettes.set(key,mesh);
   }
-  return silhouettes.get(style)!.clone();
+  return silhouettes.get(key)!.clone();
 }
-function avatar(style:number,studio:THREE.Texture) {
-  const spec=VEHICLES[style];
-  if(!models.has(style)){
+function avatar(style:number,studio:THREE.Texture,tuned:boolean) {
+  const spec=vehicleSpec(style,tuned);
+  const key=style+(tuned?8:0);
+  if(!models.has(key)){
     const frame=new THREE.Group();
     frame.scale.setScalar(VEHICLE_SCALE);
     frame.add(createModel(spec,false));
@@ -43,9 +46,9 @@ function avatar(style:number,studio:THREE.Texture) {
       const m=(o as THREE.Mesh).material as THREE.MeshStandardMaterial;
       if(m){m.envMap=studio;m.envMapIntensity=.72;}
     });
-    models.set(style,frame);
+    models.set(key,frame);
   }
-  return models.get(style)!.clone();
+  return models.get(key)!.clone();
 }
 
 export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.Texture,receive:(e:Recoil)=>void) {
@@ -94,7 +97,7 @@ export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.T
     if(own&&socket?.readyState===1)socket.send(JSON.stringify({voice}));
   });
   let offset=0,bestRTT=Infinity,lastPing=-Infinity,local:Car|undefined;
-  type Peer={model?:THREE.Group,proxy?:THREE.Mesh,style:number,tag:HTMLElement,pos:THREE.Vector3,rot:THREE.Quaternion,
+  type Peer={tuned?:boolean,model?:THREE.Group,proxy?:THREE.Mesh,style:number,tag:HTMLElement,pos:THREE.Vector3,rot:THREE.Quaternion,
     target:THREE.Vector3,orientation:THREE.Quaternion,state:Pose,button:HTMLButtonElement,ride:HTMLButtonElement,spin:number};
   const peers=new Map<number,Peer>();
   let seat:Seat|null=null,cabin:RadioState|null=null;
@@ -136,7 +139,7 @@ export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.T
       peer.pos.lerp(peer.target,t);peer.rot.slerp(peer.orientation,t);
     }
     rideFrame.rotation.z=state[9];
-    return {state,spec:VEHICLES[state[0]],frame:rideFrame,pos:peer?.pos,rot:peer?.rot,name:seat.name};
+    return {state,spec:vehicleSpec(state[0],state[17]===1),frame:rideFrame,pos:peer?.pos,rot:peer?.rot,name:seat.name};
   }
   function remove(id:number){
     const peer=peers.get(id)!;
@@ -187,7 +190,7 @@ export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.T
       if(msg.voice){voice.receive(msg.voice);return}
       if(msg.radio!==undefined){radio=msg.radio;return}
       if(msg.recoil){receive(msg.recoil);return;}
-      if(!seat?.pose&&msg.hit&&msg.at&&local&&VEHICLES.indexOf(local.spec)===msg.style){
+      if(!seat?.pose&&msg.hit&&msg.at&&local&&vehicleIndex(local.spec)===msg.style){
         const peer=peers.get(msg.other!);
         if(peer?.model?.visible && msg.clock!==undefined && performance.now()+offset-msg.clock<240 &&
           peer.pos.distanceToSquared(local.mesh.position)<(local.spec.heavy||VEHICLES[peer.style]?.heavy?11:6.5)**2 &&
@@ -264,8 +267,8 @@ export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.T
   function publish(ws:WebSocket,car:Car){
     if(seat?.rider===own)return;
     const p=car.mesh.position,q=car.mesh.quaternion;
-    ws.send(JSON.stringify([VEHICLES.indexOf(car.spec),p.x,p.y,p.z,q.x,q.y,q.z,q.w,
-        car.speed,car.vehicleLean,car.wheelSteer,stage,index,...car.motion,car.damage]));
+    ws.send(JSON.stringify([vehicleIndex(car.spec),p.x,p.y,p.z,q.x,q.y,q.z,q.w,
+        car.speed,car.vehicleLean,car.wheelSteer,stage,index,...car.motion,car.damage,car.spec.tuned?1:0]));
   }
   const invited=new URLSearchParams(location.search).get('room');
   if(invited){show(true);connect(invited.toUpperCase());}
@@ -291,7 +294,9 @@ export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.T
         peer.tag.hidden=true;
         continue;
       }
-      if(peer.style!==style){
+      const tuned=state[17]===1;
+      if(peer.style!==style||peer.tuned!==tuned){
+        peer.tuned=tuned;
         if(peer.proxy)scene.remove(peer.proxy);
         peer.proxy=undefined;
         if(peer.model)scene.remove(peer.model);
@@ -301,12 +306,12 @@ export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.T
       const simplified=!spec.heavy&&!spec.bike&&distance>35**2 && !state[16];
       if(!simplified&&!peer.model){
         if(peer.model)scene.remove(peer.model);
-        peer.model=avatar(style,studio);
+        peer.model=avatar(style,studio,tuned);
         peer.style=style;scene.add(peer.model);
       }
 
       if(simplified&&!peer.proxy){
-        peer.proxy=distant(style);
+        peer.proxy=distant(style,tuned);
         scene.add(peer.proxy);
       }
       if(peer.model)peer.model.visible=!simplified;
@@ -327,7 +332,18 @@ export function multiplayer(scene:THREE.Scene,camera:THREE.Camera,studio:THREE.T
       if(!peer.tag.hidden)peer.tag.style.transform='translate('+((projected.x+1)*innerWidth/2)+'px,'+((1-projected.y)*innerHeight/2)+'px) translate(-50%,-100%)';
     }
   };
-  return {update,passenger,get seat(){return seat},command,guideMenu(){
+  const relative=new THREE.Vector3();
+  function engineSounds(play:(id:number,spec:typeof VEHICLES[number],speed:number,level:number,side:number)=>void,listener:THREE.Vector3){
+    for(const [id,peer] of peers){
+      if(id===seat?.driver)continue;
+      relative.subVectors(peer.pos,listener);
+      const distance=relative.length();
+      if(distance>=48)continue;
+      const side=relative.transformDirection(camera.matrixWorldInverse).x;
+      play(id,VEHICLES[peer.state[0]],peer.state[8],.42*(1-distance/48)**2,side);
+    }
+  }
+  return {update,passenger,engineSounds,get seat(){return seat},command,guideMenu(){
     show(true);
     if(!own)status.textContent='Create or join a room, then choose Drive or Navigate.';
     else guide.scrollIntoView({block:'nearest'});

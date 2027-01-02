@@ -10,8 +10,9 @@ const shapes={
   van:[.87,2.32,1.42,.34,2.04,-2.28,-2.16,1.14,1.92,0xd79941],
   taxi:[.925,2.22,1.36,.363,1.89,-2.17,-1.96,.62,1.23,0xf1eee5]
 };
-export function coachwork(kind:Kind) {
-  const [w,l,axle,r,roof,back,rear,front,screen,paint]=shapes[kind];
+export function coachwork(kind:Kind,color?:number) {
+  const [w,l,axle,r,roof,back,rear,front,screen,stock]=shapes[kind];
+  const paint=color??stock;
   const taxi=kind==='taxi',van=kind==='van',tall=taxi||van;
   const glass=0x233747,trim=0x151a21,chrome=0xa4b3bc,red=0xec2027,white=0xfff3cd;
   const belt=tall?1.14:.956;

@@ -58,6 +58,11 @@ try{
   b.send(JSON.stringify({...request,site:{...request.site,vehicle:2}}));
   await wait(180);
   for(const peer of [a,b])assert.deepEqual(peer.roam.discoveries.map(e=>[e.vehicle,...e.members]),[[0,a.id],[2,b.id]]);
+  a.send(JSON.stringify([0,site.x+7,site.y,site.z,0,0,0,1,0,0,0,'sarchu_leh',4000,0,0,0,0,1]));
+  await wait(160);
+  const restored=b.drivers.find(d=>d[0]===a.id)[2];
+  assert.equal(restored[0],0);
+  assert.equal(restored[17],1);
   b.close();await wait(160);
   assert.equal(a.drivers.length,1);
   for(let n=1;n<=7;n++)await join('ABC123','rider'+n);

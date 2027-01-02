@@ -27,8 +27,9 @@ export function createCabin(renderer:T.WebGLRenderer){
   }
   return (car:Pick<Car,"spec"|"speed"|"damage"|"mesh"|"visualFrame"|"steeringAngle">,camera:T.PerspectiveCamera,passenger=false)=>{
     const {style,bike,heavy}=car.spec;
-    let model=cache.get(style);
-    if(!model){model=driverModel(car.spec);cache.set(style,model)}
+    const skin=style+'/'+car.spec.color;
+    let model=cache.get(skin);
+    if(!model){model=driverModel(car.spec);cache.set(skin,model)}
     if(active!==model){
       if(active)scene.remove(active.root);
       scene.add(model.root);active=model;model.instrument.add(display);

@@ -1,3 +1,4 @@
+import {engineAudio} from './vehicles/engineAudio';
 import './hud.css';
 import {setupRadio} from './radio';
 import {roam} from './world/roam';
@@ -11,13 +12,15 @@ import { vehiclePass } from './vehicles/vehiclePass';
 import { brakeLights } from './vehicles/carModel';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import {adaptiveResolution} from './resolution';
 import { CONFIG, QUALITY } from './config';
 import { createScene } from './world/scene';
 import { createFpsCounter } from './ui/fps';
 import { createControls } from './input/keyboard';
 import { createPhysics, FIXED_STEP } from './physics/world';
 import { Car } from './vehicles/car';
-import { VEHICLES } from './vehicles/specs';
+import {garage} from './vehicles/garage';
+import { VEHICLES,vehicleIndex } from './vehicles/specs';
 import { createFollowCamera } from './camera/followCamera';
 import { useRockScan } from './world/scans';
 import { waterAt } from './world/water';
@@ -29,9 +32,14 @@ const home=document.querySelector<HTMLDialogElement>('#home')!;
 const play=document.querySelector<HTMLButtonElement>('#play')!;
 const field=(id:string)=>document.querySelector<HTMLInputElement>('#'+id)!;
 const cockpit=field('cockpit'),fov=field('fov'),counter=field('counter'),hints=field('hints');
+const engineVolume=field('engineVolume');
+engineVolume.value=localStorage.getItem('drive.engineVolume')??'55';
+const motors=engineAudio(home,engineVolume);
 fov.value=localStorage.getItem('drive.fov')??'73';
 for(const item of [cockpit,counter,hints])item.checked=(localStorage.getItem('drive.'+item.id)??(item===cockpit?'0':'1'))==='1';
 function preferences(){
+  localStorage.setItem('drive.engineVolume',engineVolume.value);
+  document.querySelector('#engineLevel')!.textContent=engineVolume.value+'%';
   for(const item of [cockpit,counter,hints])localStorage.setItem('drive.'+item.id,item.checked?'1':'0');
   localStorage.setItem('drive.fov',fov.value);
   document.querySelector('#angle')!.textContent=fov.value+'\u00b0';
@@ -75,9 +83,10 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyV'&&!e.repeat){cockpit.checked=!cockpit.checked;preferences()}
 },true);
 const renderer = new THREE.WebGLRenderer({ antialias: QUALITY==='high', powerPreference:'high-performance' });
-const maxRatio = () => Math.min(devicePixelRatio,CONFIG.maxPixelRatio,
-  Math.sqrt((QUALITY==='high'?2100000:QUALITY==='medium'?420000:320000)/(innerWidth*innerHeight)));
-let worldRatio=maxRatio()*.95;
+const resolution=adaptiveResolution(QUALITY);
+const currentRatio=()=>resolution.ratio(innerWidth,innerHeight,Math.min(devicePixelRatio,CONFIG.maxPixelRatio));
+let worldRatio=currentRatio();
+document.addEventListener('visibilitychange',resolution.reset);
 renderer.shadowMap.enabled = CONFIG.shadowMapSize > 0;
 renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; // film-like handling of bright light
@@ -87,7 +96,8 @@ const { scene, follow } = createScene();
 const world = await createPhysics();
 // Start vehicle: ?vehicle=1 to 6 in the address.
 const chosen = Number(new URLSearchParams(location.search).get('vehicle') ?? 1) - 1;
-let car = new Car(world, VEHICLES[chosen] ?? VEHICLES[0]);
+const collection=garage(localStorage);
+let car = new Car(world,collection.select(chosen)??collection.select(0));
 scene.add(car.mesh);
 
 const placeLabel = document.getElementById('place')!;
@@ -99,7 +109,7 @@ const goTo = (name: string) => {
   address.searchParams.set('route', name);
   address.searchParams.delete('at');
   address.searchParams.delete('meet');
-  address.searchParams.set('vehicle', String(VEHICLES.indexOf(car.spec) + 1));
+  address.searchParams.set('vehicle', String(vehicleIndex(car.spec) + 1));
   sessionStorage.setItem("routeChange","1");
   location.href = address.href;
 };
@@ -139,7 +149,8 @@ const followCamera = createFollowCamera(camera, car.mesh, renderer.domElement, (
 function resize(): void {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
-  worldRatio=Math.min(worldRatio,maxRatio());
+  resolution.reset();
+  worldRatio=currentRatio();
   renderer.setPixelRatio(Math.min(devicePixelRatio,Math.sqrt(2200000/(innerWidth*innerHeight))));
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
@@ -176,19 +187,17 @@ function changeVehicle(index:number){
   replaceVehicle(index);
 }
 function replaceVehicle(index:number,at=resetPose()){
-  const spec=VEHICLES[index];
-
+  const spec=collection.select(index);
   car.dispose();
   car = new Car(world, spec, car.mesh);
   car.placeAt(at);
   polish();
 }
-const readControls=touchControls(createControls(),changeVehicle,()=>VEHICLES.indexOf(car.spec),()=>{
+const readControls=touchControls(createControls(),changeVehicle,()=>vehicleIndex(car.spec),()=>{
   cockpit.checked=!cockpit.checked;preferences();
 });
 
-// Change GPU load slowly, with separate thresholds to avoid oscillation.
-let sampleTime=0, frames=0, fast=0;
+
 
 let roomMode=false;
 let roomRatio=1;
@@ -244,12 +253,12 @@ play.disabled=navPlay.disabled=joinRoom.disabled=false;
 playLabel.textContent=home.open?'Free roam':'Resume';
 play.onclick=()=>{home.close();playLabel.textContent='Resume'};
 renderer.setAnimationLoop((time) => {
-  if(home.open&&!online.connected){timer.update(time);return}
+  if(home.open&&!online.connected){resolution.reset();timer.update(time);return}
   const compact=(online.connected||document.body.classList.contains("touch")) && QUALITY!=='high';
   if(compact!==roomMode){
     roomMode=compact;
     roomRatio=0;
-    frames=0;sampleTime=time;fast=0;
+    resolution.reset();
     camera.far=compact?795:5000;
     camera.updateProjectionMatrix();
     sky.scale.setScalar(compact?.25:1);
@@ -258,14 +267,8 @@ renderer.setAnimationLoop((time) => {
     renderer.shadowMap.enabled=!compact && CONFIG.shadowMapSize>0;
     if(!compact)renderer.setPixelRatio(nativeRatio());
   }
-  if (!document.hidden && !map.open && ++frames>=30) {
-    const fps=frames*1000/(time-sampleTime);
-    const ratio=worldRatio, ceiling=maxRatio(), floor=ceiling*.68;
-    fast=fps>=58 ? fast+1 : 0;
-    if(sampleTime && fps<(compact?55:50) && ratio>floor) worldRatio=Math.max(floor,ratio-.1);
-    else if(fast>=10 && ratio<ceiling) {worldRatio=Math.min(ceiling,ratio+.05);fast=0;}
-    frames=0;sampleTime=time;
-  }
+  resolution.sample(time,document.hidden||map.open||home.open);
+  worldRatio=currentRatio();
   // One pass in rooms. Avoid paying for a full-size composite and a second
   // traversal of the whole scene when the shared GPU is already saturated.
   if(compact && (roomRatio!==worldRatio||renderer.getPixelRatio()!==worldRatio)){
@@ -306,7 +309,13 @@ renderer.setAnimationLoop((time) => {
   // R, or falling off the map, puts the car back on the nearest bit of road.
   const towing=free.update(car,m,i,compact,sunk);
   const handoff=free.takeVehicle();
-  if(handoff)replaceVehicle(handoff.vehicle,handoff);
+  if(handoff){
+    collection.unlock(handoff.vehicle);
+    replaceVehicle(handoff.vehicle,handoff);
+    const address=new URL(location.href);
+    address.searchParams.set('vehicle',String(handoff.vehicle+1));
+    history.replaceState(history.state,'',address);
+  }
   const {combo,boost,record,label:passLabel,expiry}=contactScore.streak;
   const now=online.time;
   let message=online.cue;
@@ -381,6 +390,11 @@ renderer.setAnimationLoop((time) => {
   brakeLights(input.handbrake || (input.throttle<0 && car.speed>0));
 
   online.update(dt,car,m,i);
+  if(ride)motors.play(0,ride.spec,ride.state[8],1,0,undefined,false,false,cockpit.checked);
+  else motors.play(0,car.spec,car.speed,1,0,input.throttle,
+    input.handbrake||car.speed*input.throttle<-.5,car.offRoad,cockpit.checked);
+  online.engineSounds(motors.play,car.mesh.position);
+  motors.finish();
   contact.visible=!ride&&compact && !car.offRoad && !car.stunt.air;
   if(contact.visible){
     const q=car.mesh.quaternion;

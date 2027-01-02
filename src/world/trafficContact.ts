@@ -1,5 +1,5 @@
 import {contact} from '../../contacts.mjs';
-import {VEHICLES} from '../vehicles/specs';
+import {vehicleIndex} from '../vehicles/specs';
 import type {Car} from '../vehicles/car';
 import type {InstancedMesh} from 'three';
 
@@ -115,7 +115,7 @@ export function trafficContact(fleet:InstancedMesh[],motion=trafficMotion()){
   function begin(vehicle:Car,now:number){
     const p=vehicle.mesh.position,q=vehicle.mesh.quaternion;
     prior=player;
-    player=[VEHICLES.indexOf(vehicle.spec),p.x,p.y,p.z,q.x,q.y,q.z,q.w,vehicle.speed,0,0,0,0,...(vehicle.motion??[])];
+    player=[vehicleIndex(vehicle.spec),p.x,p.y,p.z,q.x,q.y,q.z,q.w,vehicle.speed,0,0,0,0,...(vehicle.motion??[])];
     ready=car===vehicle&&!!prior&&now>time&&now-time<.12&&
       Math.hypot(prior[1]-p.x,prior[3]-p.z)<.8+(now-time)*100;
     if(!ready){seen.clear();impact=-10;if(car!==vehicle||now<time||!prior||Math.hypot(prior[1]-p.x,prior[3]-p.z)>12)clear();else passes.clear()}

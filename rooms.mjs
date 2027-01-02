@@ -262,7 +262,9 @@ export function attachRooms(server) {
         if(now-tick<30)return;
         tick=now;
         // style, position, quaternion, speed, lean, steering, stage and road sample
-        if(!Array.isArray(a)||![13,16,17].includes(a.length)|| (a.length===17&&(a[16]<0||a[16]>1))||!a.slice(13).every(x=>Number.isFinite(x)&&Math.abs(x)<160)||!a.slice(0,11).every(Number.isFinite))return;
+        if(!Array.isArray(a)||![13,16,17,18].includes(a.length)||
+          (a.length===18&&!(a[17]===0||a[17]===1&&a[0]<=2))||
+          (a.length>=17&&(a[16]<0||a[16]>1))||!a.slice(13).every(x=>Number.isFinite(x)&&Math.abs(x)<160)||!a.slice(0,11).every(Number.isFinite))return;
         if(!Number.isInteger(a[0])||a[0]<0||a[0]>7||
           a.slice(1,4).some(x=>Math.abs(x)>100000)||
           Math.abs(Math.hypot(...a.slice(4,8))-1)>.02||

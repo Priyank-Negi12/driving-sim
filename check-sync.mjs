@@ -23,7 +23,27 @@ const {trafficSchedule}=await server.ssrLoadModule('/src/world/traffic.ts');
 const {trafficContact,trafficMotion}=await server.ssrLoadModule('/src/world/trafficContact.ts');
 const {coachwork}=await server.ssrLoadModule('/src/world/coachwork.ts');
 const {Car}=await server.ssrLoadModule('/src/vehicles/car.ts');
-const {VEHICLES}=await server.ssrLoadModule('/src/vehicles/specs.ts');
+const {VEHICLES,vehicleIndex}=await server.ssrLoadModule('/src/vehicles/specs.ts');
+const {garage,vehicleSpec}=await server.ssrLoadModule('/src/vehicles/garage.ts');
+const {parking}=await import('./explore.mjs');
+const saves=new Map();
+const storage={getItem:key=>saves.get(key),setItem:(key,value)=>saves.set(key,value)};
+const collection=garage(storage);
+for(const {vehicle,kind,color} of parking){
+  const stock=VEHICLES[vehicle];
+  assert.equal(collection.select(vehicle),stock);
+  collection.unlock(vehicle);
+  collection.unlock(vehicle);
+  const restored=garage(storage).select(vehicle);
+  assert.equal(restored,vehicleSpec(vehicle,true));
+  assert.equal(vehicleIndex(restored),vehicle);
+  assert.equal(restored.color,color);
+  assert.notEqual(stock.color,color);
+  assert.equal(restored.engineForce,stock.engineForce*(kind===4?1.35:1.45));
+  assert.equal(restored.grip,stock.grip*(kind===4?1.15:1));
+}
+assert.equal(garage(storage).select(3),VEHICLES[3]);
+console.log('Saved vehicle paint, permanent tuning, stable IDs and duplicate repairs passed.');
 const {createPhysics}=await server.ssrLoadModule('/src/physics/world.ts');
 await server.close();
 globalThis.fetch=async()=>new Response(null,{status:404});

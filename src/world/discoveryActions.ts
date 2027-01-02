@@ -59,11 +59,7 @@ export function exploration(scene:Scene,online:ReturnType<typeof multiplayer>,pr
               applied=key;
             }
             const garage=self.kind===4;
-            status=name+(garage?' · +35% power · +15% grip':' · +45% power')+' · '+remaining+'s';
-            if(!rider&&car.spec===VEHICLES[vehicle]){
-              car.powerFactor*=garage?1.35:1.45;
-              if(garage)car.traction*=1.15;
-            }
+            status=first||car.spec.style===VEHICLES[vehicle].style?name+(garage?' · Tuned · +35% power · +15% grip':' · Restored · +45% power'):'Unlocked · '+name;
           }
           break;
         }

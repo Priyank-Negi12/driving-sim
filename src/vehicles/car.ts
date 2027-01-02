@@ -327,7 +327,7 @@ export class Car {
     }
 
     // Optional realistic GLB model.
-    loadCustomModel(style, halfSize.z * 2)
+    if(!this.spec.tuned)loadCustomModel(style, halfSize.z * 2)
       .then((model) => {
         if (!model || this.disposed) return;
         if (currentLoadId !== this.modelLoadId) return;
