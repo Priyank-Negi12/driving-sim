@@ -1,47 +1,31 @@
+import regions from './engineLoops.json';
 import type {Style,VehicleSpec} from './specs';
 
-// Firing angles over two crank revolutions, with separate exhaust and intake resonances.
-const profiles:Record<Style,{idle:number,limit:number,fire:number[],body:number,bark:number,clatter:number,gears:number[] }>={
-  pickup:{idle:790,limit:4200,fire:[0,180,360,540],body:118,bark:470,clatter:.44,gears:[.21,.36,.54,.74,1]},
-  coupe:{idle:880,limit:7400,fire:[0,120,240,360,480,600],body:156,bark:650,clatter:.08,gears:[.22,.36,.51,.68,.84,1]},
-  offroad:{idle:850,limit:4600,fire:[0,180,360,540],body:98,bark:330,clatter:.25,gears:[.19,.34,.53,.75,1]},
-  adventure:{idle:1200,limit:8650,fire:[0,360],body:114,bark:490,clatter:.17,gears:[.26,.41,.56,.72,.86,1]},
-  naked:{idle:1450,limit:11400,fire:[0,180,360,540],body:209,bark:790,clatter:.06,gears:[.31,.47,.62,.76,.89,1]},
-  cruiser:{idle:1100,limit:6800,fire:[0,270],body:88,bark:295,clatter:.12,gears:[.23,.39,.57,.76,1]},
-  truck:{idle:610,limit:2350,fire:[0,120,240,360,480,600],body:82,bark:374,clatter:.72,gears:[.12,.2,.3,.41,.53,.67,.83,1]},
-  bus:{idle:690,limit:2850,fire:[0,120,240,360,480,600],body:105,bark:282,clatter:.38,gears:[.17,.31,.5,.74,1]}
+// Idle playback speed and upper-register pitch are tuned to each recording.
+const profiles:Record<Style,{idle:number,limit:number,rates:[number,number],gears:number[] }>={
+  pickup:{idle:790,limit:4200,rates:[.98,1.95],gears:[.21,.36,.54,.74,1]},
+  coupe:{idle:880,limit:7400,rates:[.86,1.56],gears:[.22,.36,.51,.68,.84,1]},
+  offroad:{idle:850,limit:4600,rates:[1,1.47],gears:[.19,.34,.53,.75,1]},
+  adventure:{idle:1200,limit:8650,rates:[.91,2.12],gears:[.26,.41,.56,.72,.86,1]},
+  naked:{idle:1450,limit:11400,rates:[1,3.18],gears:[.31,.47,.62,.76,.89,1]},
+  cruiser:{idle:1100,limit:6800,rates:[.94,1.78],gears:[.23,.39,.57,.76,1]},
+  truck:{idle:610,limit:2350,rates:[.76,1.55],gears:[.12,.2,.3,.41,.53,.67,.83,1]},
+  bus:{idle:690,limit:2850,rates:[.91,1.87],gears:[.17,.31,.5,.74,1]}
 };
 const clamp=(v:number)=>Math.min(1,Math.max(0,v));
-const tau=2*Math.PI;
-
-// Bake repeating combustion pulses once. No per-sample JS on the audio thread.
-export function combustion(style:Style){
-  const p=profiles[style],rate=24000;
-  const rpm=p.idle*2,period=Math.round(rate*120/rpm);
-  const data=new Float32Array(period*8);
-  let seed=73;
-  function noise(){seed=Math.imul(seed,1664525)+1013904223|0;return seed/2147483648}
-  for(let cycle=0;cycle<8;cycle++)for(const angle of p.fire){
-    const start=Math.round((cycle+angle/720+noise()*.0015)*period);
-    const amp=1+.09*noise()+.12*Math.cos(angle*tau/720);
-    for(let i=0;i<rate*.095;i++){
-      const t=i/rate;
-      const exhaust=Math.sin(tau*p.body*t+.6*(1-Math.exp(-300*t)))*Math.exp(-62*t);
-      const intake=Math.sin(tau*p.bark*t)*Math.exp(-145*t);
-      const knock=noise()*Math.exp(-310*t)*p.clatter;
-      data[(start+i+data.length)%data.length]+=amp*(1-Math.exp(-2200*t))*(exhaust+.46*intake+knock);
-    }
-  }
-  let power=0;
-  for(const sample of data)power+=sample*sample;
-  const scale=.36/Math.sqrt(power/data.length);
-  for(let i=0;i<data.length;i++)data[i]=Math.tanh(data[i]*scale);
-  return {data,rate,rpm:rate*120/period};
-}
-
+const engineURL=new URL('./engines.wav',import.meta.url).href;
 export function engineAudio(menu:HTMLDialogElement,volume:HTMLInputElement){
   let ctx:AudioContext|undefined,master:GainNode,noise:AudioBuffer;
-  const loops=new Map<Style,{buffer:AudioBuffer,rpm:number}>();
+  let bank:AudioBuffer|undefined,loading=false;
+  async function load(c:AudioContext){
+    loading=true;
+    try{
+      const response=await fetch(engineURL);
+      if(!response.ok)throw Error('Engine samples '+response.status);
+      bank=await c.decodeAudioData(await response.arrayBuffer());
+    }catch(error){console.warn('Vehicle sounds unavailable',error)}
+    finally{loading=false}
+  }
   const voices=new Map<number,ReturnType<typeof voice>>();
   let frame=0;
   function levels(){
@@ -61,6 +45,7 @@ export function engineAudio(menu:HTMLDialogElement,volume:HTMLInputElement){
       for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
       levels();
     }
+    if(!bank&&!loading)void load(ctx);
     if(ctx.state!=='running')void ctx.resume().catch(()=>{});
   }
   window.addEventListener('pointerdown',unlock);
@@ -72,34 +57,36 @@ export function engineAudio(menu:HTMLDialogElement,volume:HTMLInputElement){
 
   function voice(c:AudioContext,spec:VehicleSpec){
     const p=profiles[spec.style];
-    let loop=loops.get(spec.style);
-    if(!loop){
-      const {data,rate,rpm}=combustion(spec.style);
-      const buffer=c.createBuffer(1,data.length,rate);
-      buffer.getChannelData(0).set(data);
-      loop={buffer,rpm};
-      loops.set(spec.style,loop);
-    }
-    const base=loop.rpm;
-    const motor=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();
+    const filter=c.createBiquadFilter(),gain=c.createGain();
     const pan=c.createStereoPanner(),mix=c.createGain();
-    motor.buffer=loop.buffer;motor.loop=true;motor.playbackRate.value=p.idle/base;
     filter.Q.value=.35;
-    motor.connect(filter).connect(gain).connect(mix);
+    filter.connect(gain).connect(mix);
+    // WAV frame offsets refer to the original 24 kHz recording, even after browser resampling.
+    const [idle,drive]=regions[spec.style].map(([a,b])=>{
+      const source=c.createBufferSource(),level=c.createGain();
+      source.buffer=bank!;
+      source.loop=true;
+      source.loopStart=a/24000;
+      source.loopEnd=b/24000;
+      level.gain.value=0;
+      source.connect(level).connect(filter);
+      source.start(0,source.loopStart);
+      return {source,level};
+    });
     mix.gain.value=0;
     mix.connect(pan).connect(master);
     const tyres=c.createBufferSource(),road=c.createBiquadFilter(),rumble=c.createGain();
     tyres.buffer=noise;tyres.loop=true;rumble.gain.value=0;
     road.type='bandpass';
     tyres.connect(road).connect(rumble).connect(mix);
-    motor.start();tyres.start();
+    tyres.start();
     let gear=0,shiftEnd=0,lastSpeed=0,lastBrake=-10,braking=false;
     return {spec,seen:frame,
       stop(){
         const now=c.currentTime;
         mix.gain.setTargetAtTime(0,now,.015);
-        motor.stop(now+.09);tyres.stop(now+.09);
-        motor.onended=()=>pan.disconnect();
+        idle.source.stop(now+.09);drive.source.stop(now+.09);tyres.stop(now+.09);
+        tyres.onended=()=>pan.disconnect();
       },
       play(speed:number,throttle:number|undefined,brake:boolean,dirt:boolean,inside:boolean,level:number,side:number){
         const now=c.currentTime,v=Math.abs(speed),fraction=v/spec.maxSpeed;
@@ -116,9 +103,15 @@ export function engineAudio(menu:HTMLDialogElement,volume:HTMLInputElement){
         const revs=clamp(fraction/(speed<-.5 ? .27 :p.gears[gear]));
         const rpm=Math.max(p.idle+(p.limit-p.idle)*load*.14,p.limit*revs)+Math.sin(now*12)*p.idle*.014;
         const tune=(param:AudioParam,value:number,t=.07)=>param.setTargetAtTime(value,now,t);
-        tune(motor.playbackRate,rpm/base,spec.heavy ? .14 :spec.bike ? .045 :.08);
-        tune(filter.frequency,(410+rpm*.24+load*2400)*(inside&&!spec.bike ? .54 :1));
-        tune(gain.gain,(.18+.32*load+.1*revs)*(shifting ? .45 :1),.032);
+        const normalized=clamp((rpm-p.idle)/(p.limit-p.idle));
+        const blend=clamp((normalized-.025)*2.25+load*.17);
+        const lag=spec.heavy ? .16 : spec.bike ? .055 : .09;
+        tune(idle.source.playbackRate,p.rates[0]*(1+normalized*1.8),lag);
+        tune(drive.source.playbackRate,.64+(p.rates[1]-.64)*normalized,lag);
+        tune(idle.level.gain,Math.cos(blend*Math.PI/2),lag);
+        tune(drive.level.gain,Math.sin(blend*Math.PI/2),lag);
+        tune(filter.frequency,(1400+normalized*1800+load*3800)*(inside&&!spec.bike ? .46 :1));
+        tune(gain.gain,(.21+.33*load+.14*revs)*(shifting ? .52 :1),.045);
         tune(road.frequency,dirt?250:510+v*12);
         tune(rumble.gain,clamp(v/28)*(dirt ? .19 :.08)+(brake&&v>6 ? .14 :0));
         tune(mix.gain,level);tune(pan.pan,side);
@@ -135,7 +128,7 @@ export function engineAudio(menu:HTMLDialogElement,volume:HTMLInputElement){
     };
   }
   function play(id:number,spec:VehicleSpec,speed:number,level:number,side:number,throttle?:number,brake=false,dirt=false,inside=false){
-    if(!ctx||ctx.state!=='running'||document.hidden||menu.open||volume.value==='0')return;
+    if(!bank||!ctx||ctx.state!=='running'||document.hidden||menu.open||volume.value==='0')return;
     let v=voices.get(id);
     if(!v||v.spec!==spec){
       v?.stop();
