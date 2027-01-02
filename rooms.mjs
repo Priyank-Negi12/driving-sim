@@ -9,7 +9,7 @@ function activity(room,now){
   const sec=now/1000;
   room.seed ??= Math.floor(Math.random()*2147483647);
   room.activity ??= Math.random()**3;
-  if(!room.weather||sec>=room.weather[1]+20){
+  if(!room.weather||sec>=room.weather[1]+36){
     // Exponential waits have no deadline even in a busy room.
     const wait=-Math.log1p(-Math.random())/(.00008+.018*room.activity);
     room.weather=[Math.floor(Math.random()*5),sec+6+wait];
