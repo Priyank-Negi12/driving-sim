@@ -74,6 +74,11 @@ export function attachRooms(server) {
       room.add(player);
       ws.send(JSON.stringify({id,clock:performance.now()}));
       for(const e of room.recent??[])if(performance.now()/1000-e.time<48)ws.send(e.event);
+      const broadcastDJ=()=> {
+        const packet=JSON.stringify({radio:room.radio??null});
+        for(const peer of room)if(peer.ws.readyState===1)peer.ws.send(packet);
+      };
+      if(room.radio)ws.send(JSON.stringify({radio:room.radio}));
       let tick=0;
       ws.on('pong',()=>{player.alive=true;});
       ws.on('message',(bytes,binary)=>{
@@ -86,6 +91,20 @@ export function attachRooms(server) {
           player.pingTime=now;
           ws.send(JSON.stringify({ping:a.ping,clock:performance.now()}));
           return;
+        }
+        if(a?.radio){
+          if(now-(player.lastRadio??0)<100)return;
+          player.lastRadio=now;
+          const {op,src,pos,playing}=a.radio;
+          if(op==='claim'&&!room.radio){
+            room.radio={id,name,src:'fm0',pos:0,playing:false,at:performance.now()/1000};
+          }else if(room.radio?.id!==id)return;
+          else if(op==='leave')room.radio=null;
+          else if(op==='set'&&typeof src==='string'&&/^(fm[012]|yt:[a-zA-Z0-9_-]{11})$/.test(src)
+            &&typeof playing==='boolean'&&Number.isFinite(pos)&&pos>=0&&pos<86400){
+            room.radio={id,name,src,pos,playing,at:performance.now()/1000};
+          }else return;
+          broadcastDJ();return;
         }
         if(typeof a?.action==='string'){act(room,player,a);return;}
         if(Array.isArray(a?.recoil)){
@@ -123,6 +142,7 @@ export function attachRooms(server) {
       });
       ws.on('close',()=>{
         room.delete(player);
+        if(room.radio?.id===id){room.radio=null;broadcastDJ()}
         if(!room.size)rooms.delete(code);
       });
     });
