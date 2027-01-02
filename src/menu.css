@@ -1,0 +1,125 @@
+#home {
+  --gold: #ffb23f;
+  --width: clamp(310px, 26vw, 426px);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: #fffcf4;
+  background: #0a0f13;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+}
+#home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #060b10e0, #080d1266 33%, transparent 62%),
+    linear-gradient(0deg, #060b10aa, transparent 32%),
+    url('./summit.png') 68% center / cover no-repeat;
+  pointer-events: none;
+}
+#home main {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  min-height: 100%;
+  padding: max(4vh,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom)) max(7vw,env(safe-area-inset-left));
+}
+#home section {width: var(--width)}
+#home h1, #home h2 {
+  font: 1000 clamp(76px,min(9.3vw,15vh),154px)/.81 "Arial Black",system-ui,sans-serif;
+  letter-spacing: -.075em;
+  transform: skew(-10deg) scaleX(.9);
+  transform-origin: left bottom;
+  margin: 0 0 6vh -.035em;
+  text-shadow: 0 6px 35px #0005;
+}
+#home em {font-style: normal;color: var(--gold)}
+#home h2 {font-size: clamp(38px,5vw,64px);text-transform: uppercase}
+#home button, #home label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  font: 700 16px system-ui;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  min-height: 46px;
+}
+#home svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#home nav button {
+  width: 100%;
+  padding: 0 20px;
+  min-height: clamp(48px,7vh,68px);
+  font-weight: 750;
+  font-size: clamp(16px,1.25vw,20px);
+  background: linear-gradient(90deg,#0b1116ba,#0b111652);
+  border-left: 3px solid #ffffff50;
+  margin-top: 6px;
+  text-align: left;
+}
+#home button:focus-visible {outline: 2px solid white;outline-offset: 3px}
+#home button:hover:enabled, #home button:focus-visible {color:var(--gold)}
+#home #play {
+  background: linear-gradient(105deg,#ffcc61,#ff9a2d);
+  border-color: #ffeba7;
+  color: #16120d;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  box-shadow: 0 4px 30px #ff9b221c;
+}
+#home #play svg {fill:currentColor;stroke-width:1}
+#home #play::after {content:"›";font: 32px Arial;margin-left:auto}
+#home #play:hover:enabled {filter:brightness(1.14)}
+#home button:disabled {opacity:.72;cursor:wait}
+#home nav small {margin-left:auto;font:700 10px system-ui;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#ffdc9e}
+#home footer {display:flex;gap:26px;margin-top:3vh;border-top:1px solid #ffffff45;padding-top:1vh}
+#home footer button,#home [data-back] {font-size:14px;gap:8px}
+#home label {justify-content:space-between;border-bottom:1px solid #ffffff35;font-size:15px;padding:4px 0}
+#home input {accent-color:var(--gold);max-width:36%}
+#home input[type=checkbox]{width:20px;height:20px}
+#home [data-back]{margin-top:2vh;color:var(--gold)}
+#home p {line-height:2.2;font-weight:600}
+#home section:not(#startScreen) {background:#080e15e8;padding:28px;box-sizing:border-box;border-top:3px solid var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+  #home[open] section {animation: revealMenu .35s ease-out}
+  #home button {transition:transform .18s,color .18s}
+  #home nav button:enabled:is(:hover,:focus-visible){transform:translateX(7px)}
+  @keyframes revealMenu {from{opacity:0;transform:translateX(-15px)}}
+}
+@media(max-aspect-ratio: 4/5){
+  #home {--width:min(86vw,400px)}
+  #home::before {background:linear-gradient(0deg,#070c10 20%,#070c10de 40%,transparent 68%),url('./summit.png') 95% top / auto 64% no-repeat}
+  #home main {align-items:end;justify-items:center;padding:35vh 0 max(3vh,env(safe-area-inset-bottom))}
+  #home h1 {font-size:min(10vh,18vw);margin-bottom:3vh}
+  #home h2 {margin-bottom:3vh}
+}
+@media(max-height:580px){
+  #home {--width:min(310px,84vw)}
+  #home main {padding-top:14px;padding-bottom:14px}
+  #home h1 {font-size:clamp(44px,15vh,76px);margin-bottom:4vh}
+  #home nav button {min-height:42px}
+  #home footer {margin-top:10px;padding-top:0}
+  #home section:not(#startScreen){padding:14px}
+  #home label {min-height:33px}
+  #home h2 {font-size:32px;margin-bottom:12px}
+}

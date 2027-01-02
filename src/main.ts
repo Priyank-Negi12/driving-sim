@@ -1,3 +1,4 @@
+import './hud.css';
 import {setupRadio} from './radio';
 import {roam} from './world/roam';
 import {setupTouch,touchControls} from './input/touch';
@@ -39,7 +40,34 @@ function preferences(){
 }
 preferences();
 home.oninput=preferences;
-home.oncancel=e=>{e.preventDefault();if(!play.disabled)play.click()};
+const startScreen=document.getElementById('startScreen')!;
+let opener:HTMLButtonElement|undefined;
+function backToMenu(){
+  home.querySelectorAll('section').forEach(section=>section.hidden=section!==startScreen);
+  opener?.focus();
+}
+home.querySelectorAll<HTMLButtonElement>('[data-panel]').forEach(button=>{
+  button.onclick=()=>{
+    opener=button;
+    startScreen.hidden=true;
+    const panel=document.getElementById(button.dataset.panel!)!;
+    panel.hidden=false;
+    panel.querySelector<HTMLElement>('input,button')?.focus();
+  };
+});
+home.querySelectorAll<HTMLButtonElement>('[data-back]').forEach(button=>button.onclick=backToMenu);
+home.oncancel=e=>{
+  e.preventDefault();
+  if(startScreen.hidden)backToMenu();
+  else if(!play.disabled)play.click();
+};
+home.addEventListener('keydown',event=>{
+  if(!['ArrowDown','ArrowUp'].includes(event.key)||startScreen.hidden)return;
+  event.preventDefault();
+  const items=Array.from(startScreen.querySelectorAll<HTMLButtonElement>('button:enabled'));
+  const index=items.findIndex(item=>item===document.activeElement);
+  items[(index+(event.key==='ArrowDown'?1:-1)+items.length)%items.length]?.focus();
+});
 window.addEventListener('keydown',e=>{
   if(home.open)return;
   if(e.target instanceof HTMLInputElement||document.querySelector('#atlas[open]'))return;
@@ -77,16 +105,18 @@ const goTo = (name: string) => {
 };
 const menu = document.getElementById('stage') as HTMLSelectElement;
 menu.value = stage;
+menu.setAttribute('aria-label','Choose route');
+const routeBar=document.createElement('div');
+routeBar.id='routeBar';
+menu.before(routeBar);
+const progress=document.createElement('i');
+routeBar.append(menu,progress);
 menu.addEventListener('change', () => goTo(menu.value));
 const wanted = new URLSearchParams(location.search).get('at')?.toLowerCase();
 await useRockScan().catch(console.warn);
 const network = await createNetwork(world,scene,stage,wanted).catch(error=>{
   placeLabel.textContent='Road network unavailable. Run connect.py and reload.';
-  play.textContent='Retry loading roads';const navPlay=document.createElement('button');
-navPlay.textContent='Blind Navigator / 2 players';
-play.after(navPlay);
-navPlay.onclick=()=>{play.click();online.guideMenu()};
-play.disabled=false;play.onclick=()=>location.reload();
+  play.querySelector('span')!.textContent='Retry loading roads';play.disabled=false;play.onclick=()=>location.reload();
   throw error;
 });
 const {start,terrain,nearest}=network;
@@ -121,6 +151,8 @@ const tickFps = createFpsCounter(document.getElementById('fps')!);
 
 const chunkLabel = document.getElementById('chunks')!;
 const speedLabel = document.getElementById('velocity')!;
+const direction=document.getElementById('direction')!;
+const speedFill=document.getElementById('needle')!;
 const carName=document.getElementById('carName')!;
 const timer = new THREE.Timer();
 let pending = 0; // time not yet simulated
@@ -174,7 +206,7 @@ network.life.broadcast(online.sendRecoil);
 setupRadio(online);
 const map=atlas(network.maps,()=>[{id:0,name:'You',x:car.mesh.position.x,z:car.mesh.position.z},...online.markers()],online);
 const score=document.createElement('output');
-score.style.cssText='position:fixed;top:30%;left:50%;transform:translateX(-50%);background:#112836e8;padding:8px 14px;border-radius:14px;color:#ffd076;font:700 14px system-ui;pointer-events:none;text-align:center';
+score.id='driveScore';
 score.hidden=true;document.body.append(score);
 let scoreOwner=0,reported=0,round=false;
 const free=roam(scene,online,network.prepared);
@@ -185,13 +217,32 @@ menuButton.textContent='Menu';
 menuButton.style.marginRight='6px';
 document.querySelector('#convoy')!.prepend(menuButton);
 menuButton.onclick=()=>home.showModal();
-const navPlay=document.createElement('button');
-navPlay.textContent='Blind Navigator / 2 players';
-play.after(navPlay);
+const tools=document.createElement('nav');
+tools.id='driveTools';
+tools.setAttribute('aria-label','Driving menu');
+const convoy=document.getElementById('convoy')!;
+const roomToggle=document.getElementById('room-toggle')!;
+const mapButton=menuButton.nextElementSibling as HTMLButtonElement;
+convoy.prepend(tools);
+tools.append(menuButton,mapButton,roomToggle);
+menuButton.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 6H21M3 12H21M3 18H16"/></svg>';
+menuButton.setAttribute('aria-label','Menu');
+menuButton.title='Menu (Esc)';
+mapButton.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 6L9 3L15 6L22 3V18L15 21L9 18L2 21ZM9 3V18M15 6V21"/></svg>';
+mapButton.setAttribute('aria-label','Road map');
+mapButton.title='Road map (M)';
+const playLabel=play.querySelector('span')!;
+const navPlay=document.querySelector<HTMLButtonElement>('#navigatorMode')!;
+const joinRoom=document.querySelector<HTMLButtonElement>('#joinRoom')!;
 navPlay.onclick=()=>{play.click();online.guideMenu()};
-play.disabled=false;
-play.textContent=home.open?'Free roam   \u2192':'Resume   \u2192';
-play.onclick=()=>{home.close();play.textContent='Resume   \u2192'};
+joinRoom.onclick=()=>{
+  play.click();
+  const toggle=document.querySelector<HTMLButtonElement>('#room-toggle')!;
+  if(toggle.getAttribute('aria-expanded')!=='true')toggle.click();
+};
+play.disabled=navPlay.disabled=joinRoom.disabled=false;
+playLabel.textContent=home.open?'Free roam':'Resume';
+play.onclick=()=>{home.close();playLabel.textContent='Resume'};
 renderer.setAnimationLoop((time) => {
   if(home.open&&!online.connected){timer.update(time);return}
   const compact=(online.connected||document.body.classList.contains("touch")) && QUALITY!=='high';
@@ -300,7 +351,15 @@ renderer.setAnimationLoop((time) => {
   const speedText=String(Math.round(Math.abs(ride?.state[8]??car.speed)*3.6));
   const name=ride?ride.spec.name+' / Passenger':car.spec.name+(car.damage?' / Damage '+Math.round(car.damage*100)+'% - R repair':'')+(car.offRoad?' / Off road':'');
   if(carName.textContent!==name)carName.textContent=name;
-  if(speedLabel.textContent!==speedText)speedLabel.textContent=speedText;
+  const driveDirection=(ride?.state[8]??car.speed)<-.15?'R':'D';
+  if(direction.textContent!==driveDirection)direction.textContent=driveDirection;
+  if(speedLabel.textContent!==speedText){
+    speedLabel.textContent=speedText;
+    speedFill.style.strokeDashoffset=String(180-Math.min(180,Number(speedText)*.9));
+  }
+  const fraction=Math.round(1000*i/(m.road.length-1))/1000;
+  const scale='scaleX('+fraction+')';
+  if(progress.style.transform!==scale)progress.style.transform=scale;
   if(currentStage!==m.name) {
     currentStage=m.name;
     menu.value=m.name;

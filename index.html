@@ -22,20 +22,7 @@
              font: 14px system-ui, sans-serif; text-shadow: 0 1px 2px #000; }
      
       body{background:#102631;font:14px system-ui;color:#fff}
-      #home{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:linear-gradient(115deg,#152d39 18%,#42616a 55%,#f9b077);color:#fff7e5}
-      #home svg{position:absolute;right:0;bottom:0;height:100%;width:100%;pointer-events:none}
-      #home main{position:relative;box-sizing:border-box;min-height:100%;display:flex;justify-content:center;flex-direction:column;align-items:start;padding:5vh 8vw;background:linear-gradient(90deg,#081f2af5,#081f2a99 37%,transparent 77%)}
-      #home h1{font:italic 1000 clamp(64px,min(12vw,17vh),165px)/.83 Arial,sans-serif;letter-spacing:-.075em;margin:26px 0 32px}
-      #home em{color:#ffb654}
-      #home small,#carName{font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase}
-      #home button,#home label,#home summary{display:flex;align-items:center;justify-content:space-between;width:min(320px,80vw);box-sizing:border-box;font:600 16px system-ui;padding:14px 18px;border:1px solid #ffffff38;border-radius:10px;background:#102733dc;color:white;cursor:pointer;margin:5px 0}
-      #home #play{background:#ffba55;color:#112733;font-weight:800}
-      #home button:disabled{opacity:.65;cursor:wait}
-      #home label{font-size:13px;margin:0;border:none;border-radius:0}
-      #home input{accent-color:#ffb654;max-width:35%}
-      #home button:hover,#home summary:hover,#convoy button:hover{filter:brightness(1.2)}
-      #home details[open] summary{margin-bottom:0;color:#ffc66e}
-      #home p{font-size:13px;line-height:1.7;color:#dae8e7}
+      #carName{font:bold 11px system-ui;text-transform:uppercase}
       #speed,#place,#fps,#stage,#convoy button{background:#0d232ded;color:white;border:1px solid #ffffff30;border-radius:10px;font:600 13px system-ui;text-shadow:none}
       #speed{left:18px;bottom:28px;padding:10px 18px;min-width:145px}
       #velocity{font:bold italic 42px Arial;margin-right:8px;font-variant-numeric:tabular-nums}
@@ -48,7 +35,7 @@
       #place:empty{display:none}
       #credits{top:auto;bottom:0;right:0;font-size:10px;background:#0d232da8;max-width:100%;padding:2px 6px}
       #help{left:50%;transform:translateX(-50%);bottom:30px;font:12px system-ui;background:#0d232dcc;padding:8px 12px;border-radius:8px;white-space:nowrap}
-      @media(max-width:900px){#help{display:none}#place{top:110px}#speed{bottom:44px}#home main{background:#081f2a66}}
+      @media(max-width:900px){#help{display:none}#place{top:110px}#speed{bottom:44px}}
     
       #touchPad,#touchTips,.touch #keyTips,.touch #help{display:none}
       .touch #touchTips{display:block}
@@ -78,8 +65,8 @@
       .touch #fps{left:var(--left);top:calc(max(10px,env(safe-area-inset-top)) + 50px);font-size:11px}
       .touch #place{top:110px;font-size:12px;padding:5px 8px}
       .touch #credits{font-size:9px;pointer-events:auto}
-      .touch #home main{padding:max(12px,env(safe-area-inset-top)) 7vw max(16px,env(safe-area-inset-bottom))}
-      .touch #home{overflow-y:auto;overscroll-behavior:contain}
+
+
       @media(max-width:510px){
         #touchPad .tools>*{padding:0 6px;font-size:12px}
         #touchPad select{max-width:20vw}
@@ -87,12 +74,12 @@
         .touch #convoy button{padding:6px 9px}
       }
       @media(max-height:520px){
-        .touch #home main{justify-content:flex-start;padding-left:max(6vw,env(safe-area-inset-left))}
-        .touch #home h1{font-size:52px;margin:12px 0 14px}
-        .touch #home p{margin:5px 0}
-        .touch #home details[open]~p{display:none}
-        .touch #home main:has(details[open]) h1,.touch #home main:has(details[open])>small{display:none}
-        .touch #home label{padding:8px 14px}
+
+
+
+
+
+
         .touch #place{top:62px;left:30%;max-width:24vw}
         .touch #speed{bottom:var(--bottom);left:50%;transform:translateX(-50%)}
         .touch #carName{max-width:22vw}
@@ -104,43 +91,61 @@
       .touch #roam{bottom:calc(var(--bottom) + var(--btn) + 80px);width:72vw}
       @media(max-height:520px){.touch #roam{bottom:85px;width:38vw;font-size:11px}.touch #roam button{font-size:12px}}
       </style>
+  <link rel="stylesheet" href="/src/menu.css">
   </head>
   <body>
     <dialog id="home" aria-label="India Drive">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-        <circle cx="1130" cy="255" r="143" fill="#ffe1a0"/>
-        <path fill="#af8372" d="M0 540L580 175 814 365 972 216 1160 385 1440 186V900H0Z"/>
-        <path fill="#ffeacf" d="M827 353L972 216 1088 320 998 276 959 318 954 275Z"/>
-        <path fill="#46616a" d="M0 610L632 245 999 524 1310 251 1440 361V900H0Z"/>
-        <path fill="#c0d1cf" d="M1096 439L1310 251 1440 361 1330 319 1301 366 1282 320Z"/>
-        <path fill="#243f49" d="M0 410L601 395 968 578 1440 402V900H0Z"/>
-        <path fill="#bd7246" d="M0 576L730 474 1140 599 1440 490V900H0Z"/>
-        <path fill="#edaa60" d="M0 750L1020 573 1440 650V900H0Z"/>
-        <path fill="#142e39" d="M540 900Q584 760 1100 708T960 602Q835 580 1060 550Q898 581 1004 592Q1550 662 1210 731T1150 900Z"/>
-        <path fill="none" stroke="#ffe8ae" stroke-width="6" stroke-dasharray="30 26" d="M818 900Q812 779 1156 719T982 597"/>
-        <path fill="#0b2530" d="M0 544L736 695 411 900H0ZM1440 674L1190 827 1280 900H1440Z"/>
-      </svg>
-      <main><small>Delhi &nbsp; / &nbsp; Himalayas &nbsp; / &nbsp; Ladakh</small>
-      <h1>INDIA<br><em>DRIVE</em></h1>
-      <button id="play" disabled>Loading roads&hellip;</button>
-      <details><summary>Settings <span>+</span></summary>
-      <label>Touch controls <input id="touchMode" type="checkbox"></label>
+      <main>
+        <section id="startScreen">
+          <h1>INDIA<br><em>DRIVE</em></h1>
+          <nav aria-label="Game modes">
+            <button id="play" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z"/></svg><span>Loading roads…</span></button>
+            <button id="joinRoom" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 20V18Q16 14 9 14T2 18V20M9 11A4 4 0 1 0 9 3A4 4 0 1 0 9 11M16 4Q22 7 16 10M18 14Q22 15 22 20"/></svg>Multiplayer</button>
+            <button id="navigatorMode" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M16 8L13 13 8 16 11 11Z"/></svg>Blind Navigator <small>2 players</small></button>
+          </nav>
+          <footer>
+            <button data-panel="preferences"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H6M10 7H21M3 17H14M18 17H21M10 7A2 2 0 1 1 6 7A2 2 0 1 1 10 7M18 17A2 2 0 1 1 14 17A2 2 0 1 1 18 17"/></svg> Settings</button>
+            <button data-panel="controlsHelp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6H16Q20 6 21 12L22 17Q22 21 18 18L15 15H9L6 18Q2 21 2 17L3 12Q4 6 8 6M6 11H10M8 9V13M15 12H15.1M18 10H18.1"/></svg> Controls</button>
+          </footer>
+        </section>
+        <section id="preferences" hidden>
+          <h2>Settings</h2>
+          <label>Touch controls <input id="touchMode" type="checkbox"></label>
       <label>First person <input id="cockpit" type="checkbox"></label>
       <label>Cockpit FOV <output id="angle"></output><input id="fov" type="range" min="55" max="90"></label>
       <label>Show FPS <input id="counter" type="checkbox"></label>
       <label>Driving hints <input id="hints" type="checkbox"></label>
-      </details>
-      <p id="touchTips">Steer on the left, pedals on the right.<br>Hold Brake to reverse. Drag the road to look around.</p><p id="keyTips">WASD / arrows to drive &nbsp; &middot; &nbsp; Space to brake<br>E Tow / Dhaba Roulette<br>1&ndash;6 Cars / bikes &middot; <b>7 Truck &middot; 8 Bus</b><br>V camera &nbsp; &middot; &nbsp; M map &nbsp; &middot; &nbsp; R recover</p>
+      
+          <button data-back>← Back</button>
+        </section>
+        <section id="controlsHelp" hidden>
+          <h2>Controls</h2>
+          <p id="touchTips">Steer on the left, pedals on the right.<br>Hold Brake to reverse. Drag the road to look around.</p><p id="keyTips">WASD / arrows to drive &nbsp; &middot; &nbsp; Space to brake<br>E Interact / Tow / Dhaba Roulette<br>1&ndash;6 Cars / bikes &middot; <b>7 Truck &middot; 8 Bus</b><br>V camera &nbsp; &middot; &nbsp; M map &nbsp; &middot; &nbsp; R recover</p>
+      
+          <button data-back>← Back</button>
+        </section>
       </main>
     </dialog>
     <script>if(!new URLSearchParams(location.search).has('room')&&!sessionStorage.getItem('routeChange'))document.querySelector('#home').showModal();sessionStorage.removeItem('routeChange')</script>
     <div id="fps"></div>
-    <div id="speed"><b id="velocity">0</b>KM/H<span id="carName"></span></div>
+    <div id="speed">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g fill="none" transform="rotate(135 100 100)">
+          <circle cx="100" cy="100" r="90" pathLength="240" stroke="#ffffff40" stroke-width="5" stroke-dasharray="180 60"/>
+          <circle id="needle" cx="100" cy="100" r="90" pathLength="240" stroke="#ffb53e" stroke-width="6" stroke-dasharray="180 240" stroke-dashoffset="180"/>
+          <circle cx="100" cy="100" r="79" pathLength="240" stroke="#ffffffaa" stroke-width="7" stroke-dasharray="1 5" style="clip-path:polygon(0 0,100% 0,100% 50%,50% 50%,50% 100%,0 100%)"/>
+          <path d="M100 10V23" stroke="#ffb53e" stroke-width="4" transform="rotate(90 100 100)"/>
+        </g>
+      </svg>
+      <strong id="direction">D</strong>
+      <b id="velocity">0</b><span class="units">KM/H</span>
+      <span id="carName"></span>
+    </div>
     <div id="chunks"></div>
     <div id="place"></div>
     <select id="stage" style="position:fixed;right:8px;top:48px"><option value="delhi_chandigarh">1. Delhi → Chandigarh</option><option value="chandigarh_manali">2. Chandigarh → Manali</option><option value="manali_keylong">3. Manali → Keylong</option><option value="keylong_sarchu">4. Keylong → Sarchu</option><option value="sarchu_leh">5. Sarchu → Leh</option><option value="leh_kargil">6. Leh → Kargil</option><option value="kargil_srinagar">7. Kargil → Srinagar</option><option value="leh_pangong">8. Leh → Pangong Lake</option><option value="leh_nubra">9. Leh → Nubra Valley</option><option value="upshi_tsomoriri">10. Upshi → Tso Moriri</option><option value="leh_hemis">11. Leh → Hemis</option></select>
     <div id="credits">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Elevation: <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM, modified</a>. <a href="/credits.html" target="_blank" rel="noopener">Credits</a></div>
-    <div id="help">WASD Drive &nbsp; Space Brake &nbsp; V Camera &nbsp; R Recover &nbsp; Esc Menu</div>
+    <div id="help"><kbd>WASD</kbd> Drive <kbd>Space</kbd> Brake <kbd>V</kbd> Camera <kbd>R</kbd> Recover <kbd>Esc</kbd> Menu</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

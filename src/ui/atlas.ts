@@ -113,17 +113,17 @@ export function atlas(maps:Manifest[], drivers:()=>Marker[],net:ReturnType<typeo
     if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
       canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
     }
-    ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#10242b';ctx.fillRect(0,0,w,h);
+    ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#0d1015';ctx.fillRect(0,0,w,h);
     const u=(a:number)=>w/2+(a-x)*s,v=(b:number)=>h/2+(b-z)*s;
     const gap=10**Math.floor(Math.log10(450/s));
-    ctx.fillStyle='#213940';
+    ctx.fillStyle='#21262c';
     for(let a=u(0)%(gap*s);a<w;a+=gap*s)ctx.fillRect(a,0,1,h);
     for(let b=v(0)%(gap*s);b<h;b+=gap*s)ctx.fillRect(0,b,w,1);
     ctx.save();ctx.translate(u(0),v(0));ctx.scale(s,s);ctx.lineJoin='round';ctx.lineCap='round';
     drawChannels(ctx,x,z,w/s,h/s,s);
     for(const border of [true,false]){
       ctx.lineWidth=(Math.max(2.5,s*7)+(border?3:0))/s;
-      ctx.strokeStyle=border?'#355961':'#d5bc86';
+      ctx.strokeStyle=border?'#454849':'#ffce81';
       for(const road of roads)ctx.stroke(road);
     }
     if(s>.12)for(const m of maps)for(let i=12;i<m.road.length;i+=200){
@@ -151,7 +151,7 @@ export function atlas(maps:Manifest[], drivers:()=>Marker[],net:ReturnType<typeo
       }
       countdown.textContent=Math.ceil((net.mode.end??0)-net.time)+'s / '+(driver?Math.round(Math.hypot(driver.x-goal[0],driver.z-goal[2]))+' m':'Waiting');
     }
-    ctx.font='600 13px system-ui';ctx.lineWidth=4;ctx.strokeStyle='#10242b';
+    ctx.font='600 13px system-ui';ctx.lineWidth=4;ctx.strokeStyle='#0d1015';
     const labels:number[][]=[];
     function label(a:number,b:number,text:string,color:string,driver=false){
       const px=u(a),py=v(b);
