@@ -137,8 +137,8 @@ export function trafficContact(fleet:InstancedMesh[],motion=trafficMotion()){
     const forwardZ=1-2*(player[4]**2+player[5]**2);
     const alignment=forwardX*Math.sin(yaw)+forwardZ*Math.cos(yaw);
     const clearance=sizes[type][1]+half.z*.8;
-    if(speed>0&&ahead>0&&ahead<clearance+6&&height<1.1&&lateral<half.x*.8+sizes[type][0]+.15){
-      const approach=ready&&Math.abs(car.speed)<3&&ahead>clearance+.2;
+    if(ahead>0&&ahead<clearance+6&&height<1.1&&lateral<half.x*.8+sizes[type][0]+.15){
+      const approach=speed>.1&&ready&&Math.abs(car.speed)<3&&ahead>clearance+.2;
       motion.blocked(id,time,approach);
     }
     const old=seen.get(id);

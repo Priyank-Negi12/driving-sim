@@ -102,3 +102,30 @@ for(const m of maps)for(const mark of m.landmarks){
 }
 assert(samples>100);
 console.log('Impact response, swept bikes, misses, overpasses and',samples,'shared traffic observations passed.');
+
+const town={name:'Test town',biome:'plains',road:Array.from({length:401},(_,i)=>[0,0,i*4]),
+ landmarks:[{name:'Town Centre',roadIndex:200}]};
+const townTraffic=trafficSchedule([town]);
+function townLane(t){
+ const lane=new Map();
+ townTraffic(t,0,800,(_type,_x,_y,z,_yaw,_pitch,id,speed,_kick,_lift,_tilt,braking)=>{
+  if(id.split(':')[1]==='1')lane.set(id,{z,speed,braking});
+ });
+ return lane;
+}
+let observedQueue=false;
+for(let t=15;t<96;t+=.25){
+ const lane=townLane(t),next=townLane(t+.1);
+ const queue=[...lane].filter(([,car])=>car.braking&&car.speed<.01);
+ if(queue.length<2)continue;
+ const positions=queue.map(([,car])=>car.z).sort((a,b)=>a-b);
+ assert(positions[1]-positions[0]>=11);
+ for(const [id,car] of queue){
+  assert(Math.abs(car.z-next.get(id).z)<.1);
+  assert(townLane(t+30).get(id)?.speed>0||!townLane(t+30).has(id));
+ }
+ observedQueue=true;
+ break;
+}
+assert(observedQueue,'Traffic must stop and form a queue at a town crossing');
+console.log('Town traffic stops, leaves space and pulls away again.');
