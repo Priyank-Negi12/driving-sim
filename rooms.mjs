@@ -54,6 +54,48 @@ function act(room,p,a){
 import {resolveRoom} from './contacts.mjs';
 import {WebSocketServer,WebSocket} from 'ws';
 
+// One cooperating pair per room. Other drivers remain in free roam.
+const cues=['Left','Right','Straight','Turn around','Slow down','Stop'];
+function raceUpdate(room,result=''){
+  const g=room.guide;
+  for(const p of room){
+    if(p.ws.readyState!==1)continue;
+    const role=g?.driver===p?'driver':g?.nav===p?'navigator':'';
+    const mode=g?{role,driver:g.driver.id,name:g.driver.name,nav:g.nav?.id,
+      count:g.count,end:g.end,result:role?result:'',
+      target:role==='navigator'&&!result?g.points[g.count]:undefined}:null;
+    p.ws.send(JSON.stringify({mode}));
+  }
+  if(result)room.guide=null;
+}
+function guideCommand(room,p,cmd){
+  const g=room.guide;
+  if(cmd==='drive'&&!g&&p.state){
+    room.guide={driver:p,count:0};raceUpdate(room);
+  }else if(cmd==='navigate'&&g&&!g.nav&&p!==g.driver){
+    const a=g.driver.state,road=roads.get(a[11]),i=a[12];
+    if(!road?.[i])return;
+    const step=Math.min(125,Math.floor(Math.max(i,road.length-1-i)/4));
+    const dir=i<step*3?1:i+step*3>=road.length?-1:Math.random()<.5?-1:1;
+    g.points=[1,2,3].map((n)=>road[i+dir*(step*n-Math.floor(Math.random()*step*.28))]);
+    g.end=performance.now()/1000+180;g.nav=p;raceUpdate(room);
+  }else if(g&&(g.driver===p||g.nav===p)&&cmd==='quit')raceUpdate(room,'Round ended');
+  else if(g?.nav===p&&cues.includes(cmd)&&performance.now()-(g.lastCue??-1000)>300){
+    g.lastCue=performance.now();
+    if(g.driver.ws.readyState===1)g.driver.ws.send(JSON.stringify({cue:cmd}));
+  }
+}
+function guideTick(room){
+  const g=room.guide;
+  if(!g?.nav)return;
+  const now=performance.now()/1000;
+  if(now>=g.end){raceUpdate(room,'Time up');return}
+  const a=g.driver.state,[x,y,z]=g.points[g.count];
+  if(Math.hypot(a[1]-x,a[3]-z)<14&&Math.abs(a[2]-y)<5){
+    g.count++;
+    raceUpdate(room,g.count===3?'Finished in '+Math.ceil(180+now-g.end)+'s':'');
+  }
+}
 export function attachRooms(server) {
   const sockets=new WebSocketServer({noServer:true,maxPayload:12288,perMessageDeflate:false});
   const rooms=new Map();
@@ -84,6 +126,7 @@ export function attachRooms(server) {
         const packet=JSON.stringify({voice:{members:listeners.map(p=>[p.id,p.name])}});
         for(const p of listeners)if(p.ws.readyState===1)p.ws.send(packet);
       }
+      if(room.guide)raceUpdate(room);
       let tick=0;
       ws.on('pong',()=>{player.alive=true;});
       ws.on('message',(bytes,binary)=>{
@@ -114,6 +157,11 @@ export function attachRooms(server) {
           peer.ws.send(JSON.stringify({voice:{signal}}));return;
         }
         if(bytes.length>512)return;
+        if(typeof a?.guide==='string'){guideCommand(room,player,a.guide);return}
+        if(Number.isInteger(a?.streak)&&a.streak>0&&a.streak<10000){
+          if(a.streak>(player.best??0))player.best=a.streak;
+          return;
+        }
         if(a?.radio){
           if(now-(player.lastRadio??0)<100)return;
           player.lastRadio=now;
@@ -164,6 +212,7 @@ export function attachRooms(server) {
       });
       ws.on('close',()=>{
         room.delete(player);
+        guideCommand(room,player,'quit');
         if(player.voice)roster();
         if(room.radio?.id===id){room.radio=null;broadcastDJ()}
         if(!room.size)rooms.delete(code);
@@ -176,9 +225,11 @@ export function attachRooms(server) {
   physics.unref();
   const broadcast=setInterval(()=>{
     for(const room of rooms.values()){
+      guideTick(room);
       const drivers=[];
       for(const p of room) if(p.state && performance.now()-p.received<1600)drivers.push([p.id,p.name,p.state]);
-      const frame=JSON.stringify({drivers,roam:activity(room,performance.now())});
+      const leader=[...room].reduce((best,p)=>(p.best??0)>(best?.best??0)?p:best,null);
+      const frame=JSON.stringify({drivers,leader:leader?[leader.name,leader.best]:null,roam:activity(room,performance.now())});
       for(const {ws} of room)if(ws.readyState===WebSocket.OPEN && ws.bufferedAmount<32768)ws.send(frame);
     }
   },66);
