@@ -96,6 +96,37 @@ function guideTick(room){
     raceUpdate(room,g.count===3?'Finished in '+Math.ceil(180+now-g.end)+'s':'');
   }
 }
+function tell(p,data){
+  if(p.ws.readyState===1)p.ws.send(JSON.stringify(data));
+}
+function unseat(p){
+  const d=p.driver??p,r=d.rider;
+  if(!r)return;
+  d.rider=null;r.driver=null;d.cabin=null;
+  for(const who of [d,r])tell(who,{seat:null,notice:'Ride ended'});
+}
+function seatRequest(room,p,cmd,target){
+  if(cmd==='exit'){unseat(p);return}
+  const other=[...room].find(q=>q.id===target&&q!==p);
+  if(!other)return;
+  if(cmd==='decline'&&other.requested===p){
+    other.requested=null;tell(other,{notice:'Ride declined'});return;
+  }
+  const available=q=>q.state&&!q.stuck&&!q.tug&&!q.driver&&!q.rider&&
+    q!==room.guide?.driver&&q!==room.guide?.nav&&performance.now()-q.received<1600;
+  if(!available(p)||!available(other)){tell(p,{notice:'Seat unavailable. Try again in free roam.'});return}
+  if(cmd==='ask'){
+    if(Date.now()-(p.askedAt??0)<2000)return;
+    p.requested=other;p.askedAt=Date.now();
+    tell(other,{request:{id:p.id,name:p.name}});
+    tell(p,{notice:'Ride requested. Waiting for '+other.name});return;
+  }
+  if(cmd!=='accept'||other.requested!==p||Date.now()-other.askedAt>30000)return;
+  other.requested=p.requested=null;
+  other.driver=p;p.rider=other;other.state=other.previous=null;
+  tell(p,{seat:{driver:p.id,rider:other.id,name:other.name}});
+  tell(other,{seat:{driver:p.id,rider:other.id,name:p.name,pose:p.state}});
+}
 export function attachRooms(server) {
   const sockets=new WebSocketServer({noServer:true,maxPayload:12288,perMessageDeflate:false});
   const rooms=new Map();
@@ -157,6 +188,13 @@ export function attachRooms(server) {
           peer.ws.send(JSON.stringify({voice:{signal}}));return;
         }
         if(bytes.length>512)return;
+        if(typeof a?.seat==='string'){
+          if(a.seat==='accept'&&[player.id,a.target].includes(room.radio?.id)){
+            tell(player,{notice:'End the room DJ broadcast before pairing.'});return;
+          }
+          seatRequest(room,player,a.seat,a.target);return;
+        }
+        if((player.driver||player.rider)&&typeof a?.guide==='string')return;
         if(typeof a?.guide==='string'){guideCommand(room,player,a.guide);return}
         if(Number.isInteger(a?.streak)&&a.streak>0&&a.streak<10000){
           if(a.streak>(player.best??0))player.best=a.streak;
@@ -166,6 +204,18 @@ export function attachRooms(server) {
           if(now-(player.lastRadio??0)<100)return;
           player.lastRadio=now;
           const {op,src,pos,playing}=a.radio;
+          if(player.driver||player.rider){
+            const d=player.driver;
+            if(!d||!a.radio.cabin)return;
+            if(op==='claim'&&!d.cabin)d.cabin={id,name,src:'fm0',pos:0,playing:false,at:performance.now()/1000};
+            else if(op==='leave')d.cabin=null;
+            else if(op==='set'&&d.cabin&&typeof src==='string'&&/^(fm[012]|yt:[a-zA-Z0-9_-]{11})$/.test(src)
+              &&typeof playing==='boolean'&&Number.isFinite(pos)&&pos>=0&&pos<86400)
+              d.cabin={id,name,src,pos,playing,at:performance.now()/1000};
+            else return;
+            for(const who of [d,player])tell(who,{cabin:d.cabin});return;
+          }
+          if(a.radio.cabin)return;
           if(op==='claim'&&!room.radio){
             room.radio={id,name,src:'fm0',pos:0,playing:false,at:performance.now()/1000};
           }else if(room.radio?.id!==id)return;
@@ -176,6 +226,7 @@ export function attachRooms(server) {
           }else return;
           broadcastDJ();return;
         }
+        if(player.driver)return;
         if(typeof a?.action==='string'){act(room,player,a);return;}
         if(Array.isArray(a?.recoil)){
           const [key,time,...v]=a.recoil;
@@ -211,7 +262,8 @@ export function attachRooms(server) {
 
       });
       ws.on('close',()=>{
-        room.delete(player);
+        unseat(player);room.delete(player);
+        for(const p of room)if(p.requested===player)p.requested=null;
         guideCommand(room,player,'quit');
         if(player.voice)roster();
         if(room.radio?.id===id){room.radio=null;broadcastDJ()}
@@ -225,11 +277,12 @@ export function attachRooms(server) {
   physics.unref();
   const broadcast=setInterval(()=>{
     for(const room of rooms.values()){
+      for(const p of room)if(p.rider&&performance.now()-p.received>2500)unseat(p);
       guideTick(room);
       const drivers=[];
       for(const p of room) if(p.state && performance.now()-p.received<1600)drivers.push([p.id,p.name,p.state]);
       const leader=[...room].reduce((best,p)=>(p.best??0)>(best?.best??0)?p:best,null);
-      const frame=JSON.stringify({drivers,leader:leader?[leader.name,leader.best]:null,roam:activity(room,performance.now())});
+      const frame=JSON.stringify({drivers,occupants:room.size,leader:leader?[leader.name,leader.best]:null,roam:activity(room,performance.now())});
       for(const {ws} of room)if(ws.readyState===WebSocket.OPEN && ws.bufferedAmount<32768)ws.send(frame);
     }
   },66);
